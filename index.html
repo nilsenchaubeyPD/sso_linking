@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="en" data-product="topin-tech" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clickable prototype</title>
+<link rel="stylesheet" href="assets/topin-tokens.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600&amp;family=Inter:wght@400;500;600&amp;family=Manrope:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:var(--text-brand-secondary)}a:hover{color:var(--text-brand-secondary_hover)}
+.pri:hover{background:var(--bg-brand-solid_hover) !important}.sec:hover{background:var(--bg-primary_hover) !important}
+.pri:focus-visible,.sec:focus-visible,.box:focus-visible{outline:none;box-shadow:0 0 0 2px var(--bg-primary),0 0 0 4px var(--focus-ring) !important}
+.item:hover{background:var(--bg-primary_hover) !important}.item:focus-visible,.fab:focus-visible{outline:none;box-shadow:0 0 0 2px var(--bg-primary),0 0 0 4px var(--focus-ring) !important}
+</style>
+</head>
+<body>
+<div style="position: relative; min-height: 900px">
+<span data-if="is_login" style="display: none">
+<div style="min-height: 900px; box-sizing: border-box; padding: 24px 16px; background: #23031F; color: #FFFFFF; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 40px">
+<div style="width: 100%; box-sizing: border-box; max-width: 420px; padding: 1px; border-radius: 21px; background: linear-gradient(90deg, #F78A66, #C944CE)">
+<div style="padding: 32px; border-radius: 20px; background: #4F2945; display: flex; flex-direction: column; gap: 24px">
+<h1 style="margin: 0; font-size: 32px; line-height: 40px; font-weight: 600">Login</h1>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 14px; line-height: 20px; font-weight: 500">Email</span>
+<div style="height: 48px; box-sizing: border-box; padding: 0 16px; border: 1px solid #CBD5E1; border-radius: 8px; display: flex; align-items: center; gap: 12px; font-size: 16px"><span data-text="email"></span></div>
+</div>
+<span data-if="askNumber" style="display: none">
+<button type="button" data-click="sendCode" style="width: 100%; height: 48px; border: 0; border-radius: 12px; background: linear-gradient(90deg, #F78967, #E87486 40%, #C944CE); color: #FFFFFF; font-family: inherit; font-size: 16px; font-weight: 600; cursor: pointer">Get OTP</button>
+</span>
+<span data-if="askCode" style="display: none">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 14px; line-height: 20px; font-weight: 500">One Time Password</span>
+<div style="display: flex; gap: 8px"><span style="flex: 1; height: 52px; box-sizing: border-box; border: 1px solid #CBD5E1; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 600">4</span><span style="flex: 1; height: 52px; box-sizing: border-box; border: 1px solid #CBD5E1; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 600">8</span><span style="flex: 1; height: 52px; box-sizing: border-box; border: 1px solid #CBD5E1; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 600">2</span><span style="flex: 1; height: 52px; box-sizing: border-box; border: 1px solid #CBD5E1; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 600">1</span><span style="flex: 1; height: 52px; box-sizing: border-box; border: 1px solid #CBD5E1; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 600">9</span><span style="flex: 1; height: 52px; box-sizing: border-box; border: 1px solid #CBD5E1; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 600">6</span></div>
+</div>
+<button type="button" data-click="loginDone" style="width: 100%; height: 48px; border: 0; border-radius: 12px; background: linear-gradient(90deg, #F78967, #E87486 40%, #C944CE); color: #FFFFFF; font-family: inherit; font-size: 16px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; text-decoration: none; color: #FFFFFF">Verify &amp; Login</button>
+</span>
+</div>
+</div>
+</div>
+</span>
+<span data-if="is_before" style="display: none">
+<div data-product="topin-tech" data-theme="light" style="min-height: 900px; box-sizing: border-box; padding: 0 var(--spacing-xl) var(--spacing-3xl); background: var(--bg-primary); font-family: var(--font-body); display: flex; flex-direction: column; align-items: center; justify-content: flex-start">
+
+<header style="flex: none; width: 100%; box-sizing: border-box; padding: var(--spacing-lg) 0 var(--spacing-xl); display: flex; flex-direction: column; align-items: center; gap: var(--spacing-3xl)">
+<img src="assets/topin-logo.svg" alt="topin.tech" style="display: block; height: var(--spacing-4xl); width: auto">
+<ol aria-label="Linking steps" style="list-style: none; margin: 0; padding: 0; width: 100%; max-width: var(--width-xl); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--spacing-xl); font-size: var(--text-sm); line-height: var(--text-sm--line-height); font-weight: var(--font-weight-semibold)">
+<li style="display: flex; flex-direction: column; align-items: center; gap: var(--spacing-lg); text-align: center; color: var(--text-secondary)"><div style="position: relative; width: 100%; display: flex; justify-content: center"><span role="img" aria-label="Done" style="position: relative; z-index: 1; box-sizing: border-box; width: var(--spacing-3xl); height: var(--spacing-3xl); border-radius: var(--radius-full); display: flex; align-items: center; justify-content: center; background: var(--bg-brand-solid)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; width: var(--spacing-lg); height: var(--spacing-lg); color: var(--fg-white)"><path d="M20 6 9 17l-5-5"></path></svg></span><span aria-hidden="true" style="position: absolute; top: 50%; left: 50%; width: calc(100% + var(--spacing-xl)); transform: translateY(-50%); border-top: var(--spacing-xxs) solid var(--fg-brand-primary)"></span></div><span>Topin Login</span></li>
+<li aria-current="step" style="display: flex; flex-direction: column; align-items: center; gap: var(--spacing-lg); text-align: center; color: var(--text-brand-secondary)"><div style="position: relative; width: 100%; display: flex; justify-content: center"><span aria-hidden="true" style="position: relative; z-index: 1; box-sizing: border-box; width: var(--spacing-3xl); height: var(--spacing-3xl); border-radius: var(--radius-full); display: flex; align-items: center; justify-content: center; background: var(--bg-brand-solid); box-shadow: 0 0 0 var(--spacing-xxs) var(--bg-primary), 0 0 0 var(--spacing-xs) var(--focus-ring)"><span style="width: var(--spacing-md); height: var(--spacing-md); border-radius: var(--radius-full); background: var(--fg-white)"></span></span><span aria-hidden="true" style="position: absolute; top: 50%; left: 50%; width: calc(100% + var(--spacing-xl)); transform: translateY(-50%); border-top: var(--spacing-xxs) solid var(--border-secondary)"></span></div><span>NxtWave Login</span></li>
+<li style="display: flex; flex-direction: column; align-items: center; gap: var(--spacing-lg); text-align: center; color: var(--text-secondary)"><div style="position: relative; width: 100%; display: flex; justify-content: center"><span aria-hidden="true" style="position: relative; z-index: 1; box-sizing: border-box; width: var(--spacing-3xl); height: var(--spacing-3xl); border-radius: var(--radius-full); display: flex; align-items: center; justify-content: center; background: var(--bg-primary); border: 1.5px solid var(--border-primary)"><span style="width: var(--spacing-md); height: var(--spacing-md); border-radius: var(--radius-full); background: var(--fg-quaternary)"></span></span></div><span>Confirm Account</span></li>
+</ol>
+</header>
+
+<main style="width: 100%; max-width: var(--width-3xl); box-sizing: border-box; padding: var(--spacing-7xl); background: var(--bg-tertiary); border-radius: var(--radius-2xl); display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--spacing-7xl)">
+
+<section style="flex: 1 1 var(--width-sm); min-width: 0; display: flex; flex-direction: column; gap: var(--spacing-4xl)">
+<div style="display: flex; flex-direction: column; gap: var(--spacing-lg)">
+<h1 style="margin: 0; font-family: var(--font-display); font-size: var(--text-display-md); line-height: var(--text-display-md--line-height); font-weight: var(--font-weight-semibold); letter-spacing: -0.02em; color: var(--text-primary)">Link Your NxtWave Learning Platform Account</h1>
+<p style="margin: 0; font-size: var(--text-lg); line-height: var(--text-lg--line-height); font-weight: var(--font-weight-normal); color: var(--text-tertiary)">Your assessment results, reports and progress will sync to your own learning platform. You only do this once.</p>
+</div>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--spacing-3xl)">
+<li style="display: flex; align-items: flex-start; gap: var(--spacing-xl)">
+<span style="flex: none; padding-top: var(--spacing-xxs)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; width: var(--spacing-3xl); height: var(--spacing-3xl); color: var(--fg-brand-primary); display: block"><path d="M20 6 9 17l-5-5"></path></svg></span>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--spacing-xs)">
+<h2 style="margin: 0; font-size: var(--text-lg); line-height: var(--text-lg--line-height); font-weight: var(--font-weight-semibold); color: var(--text-primary)">Use Your Learning Platform Number</h2>
+<p style="margin: 0; font-size: var(--text-md); line-height: var(--text-md--line-height); font-weight: var(--font-weight-normal); color: var(--text-tertiary)">Have two mobile numbers? Use the one registered there.</p>
+</div>
+</li>
+<li style="display: flex; align-items: flex-start; gap: var(--spacing-xl)">
+<span style="flex: none; padding-top: var(--spacing-xxs)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; width: var(--spacing-3xl); height: var(--spacing-3xl); color: var(--fg-brand-primary); display: block"><path d="M20 6 9 17l-5-5"></path></svg></span>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--spacing-xs)">
+<h2 style="margin: 0; font-size: var(--text-lg); line-height: var(--text-lg--line-height); font-weight: var(--font-weight-semibold); color: var(--text-primary)">Link Only Your Own Account</h2>
+<p style="margin: 0; font-size: var(--text-md); line-height: var(--text-md--line-height); font-weight: var(--font-weight-normal); color: var(--text-tertiary)">Your results go to whichever account you link.</p>
+</div>
+</li>
+<li style="display: flex; align-items: flex-start; gap: var(--spacing-xl)">
+<span style="flex: none; padding-top: var(--spacing-xxs)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; width: var(--spacing-3xl); height: var(--spacing-3xl); color: var(--fg-brand-primary); display: block"><path d="M20 6 9 17l-5-5"></path></svg></span>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--spacing-xs)">
+<h2 style="margin: 0; font-size: var(--text-lg); line-height: var(--text-lg--line-height); font-weight: var(--font-weight-semibold); color: var(--text-primary)">On a Shared Computer?</h2>
+<p style="margin: 0; font-size: var(--text-md); line-height: var(--text-md--line-height); font-weight: var(--font-weight-normal); color: var(--text-tertiary)">Log out of NxtWave in other tabs, or use an incognito window.</p>
+</div>
+</li>
+</ul>
+</section>
+
+<section aria-label="Connect NxtWave" style="flex: 1 1 var(--width-xs); max-width: var(--width-md); min-width: 0; box-sizing: border-box; padding: var(--spacing-4xl); background: var(--bg-primary); border: 1px solid var(--border-secondary); border-radius: var(--radius-xl); box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: var(--spacing-3xl)">
+<h2 style="margin: 0; font-size: var(--text-xl); line-height: var(--text-xl--line-height); font-weight: var(--font-weight-semibold); color: var(--text-primary)">Connect NxtWave to Topin</h2>
+
+<div style="display: flex; flex-direction: column; gap: var(--spacing-sm)">
+<label for="before-topin-email" style="font-size: var(--text-sm); line-height: var(--text-sm--line-height); font-weight: var(--font-weight-medium); color: var(--text-secondary)">Your Topin Email</label>
+<div style="display: flex; align-items: center; gap: var(--spacing-md); padding: calc(var(--spacing) * 2.5) calc(var(--spacing) * 3.5); background: var(--bg-primary); border: 1px solid var(--border-primary); border-radius: var(--radius-md); box-shadow: var(--shadow-xs)">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; width: var(--spacing-2xl); height: var(--spacing-2xl); color: var(--fg-quaternary)"><path d="m2 7 8.165 5.715c.661.463.992.695 1.351.784a2 2 0 0 0 .968 0c.36-.09.69-.32 1.351-.784L22 7M6.8 20h10.4c1.68 0 2.52 0 3.162-.327a3 3 0 0 0 1.311-1.311C22 17.72 22 16.88 22 15.2V8.8c0-1.68 0-2.52-.327-3.162a3 3 0 0 0-1.311-1.311C19.72 4 18.88 4 17.2 4H6.8c-1.68 0-2.52 0-3.162.327a3 3 0 0 0-1.311 1.311C2 6.28 2 7.12 2 8.8v6.4c0 1.68 0 2.52.327 3.162a3 3 0 0 0 1.311 1.311C4.28 20 5.12 20 6.8 20Z"></path></svg>
+<input id="before-topin-email" type="email" readonly="" value="ananya.reddy@gmail.com" aria-describedby="before-topin-email-hint" style="flex: 1; min-width: 0; padding: 0; border: 0; outline: none; background: transparent; font-family: var(--font-body); font-size: var(--text-md); line-height: var(--text-md--line-height); font-weight: var(--font-weight-normal); color: var(--text-primary)">
+</div>
+<p id="before-topin-email-hint" style="margin: 0; font-size: var(--text-sm); line-height: var(--text-sm--line-height); font-weight: var(--font-weight-normal); color: var(--text-tertiary)">Use this email to log in for all future assessments.</p>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: var(--spacing-sm)">
+<label style="display: flex; align-items: flex-start; gap: var(--spacing-lg); cursor: pointer">
+<span style="position: relative; flex: none; display: flex; padding-top: var(--spacing-xxs)">
+<input class="box" type="checkbox" data-checked="agreed" data-change="toggle" data-style="appearance: none; -webkit-appearance: none; display: block; box-sizing: border-box; margin: 0; width: var(--spacing-2xl); height: var(--spacing-2xl); border-radius: var(--radius-sm); border: 1px solid {{boxBorder}}; background: {{boxFill}}; cursor: pointer">
+<span data-if="agreed" style="display: none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; left: calc(var(--spacing) * 0.75); top: calc(var(--spacing) * 1.25); width: calc(var(--spacing) * 3.5); height: calc(var(--spacing) * 3.5); color: var(--fg-white); pointer-events: none"><path d="M20 6 9 17l-5-5"></path></svg></span>
+</span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--spacing-xxs)">
+<span style="font-size: var(--text-md); line-height: var(--text-md--line-height); font-weight: var(--font-weight-medium); color: var(--text-secondary)">I'll log in with my own NxtWave account</span>
+<span style="font-size: var(--text-md); line-height: var(--text-md--line-height); font-weight: var(--font-weight-normal); color: var(--text-tertiary)">Linking is permanent.</span>
+</span>
+</label>
+<span data-if="showError" style="display: none">
+<p role="alert" style="margin: 0; display: flex; align-items: center; gap: var(--spacing-sm); font-size: var(--text-sm); line-height: var(--text-sm--line-height); font-weight: var(--font-weight-normal); color: var(--text-error-primary)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; width: var(--spacing-xl); height: var(--spacing-xl); color: currentColor"><path d="M12 16v-4m0-4h.01M22 12c0 5.523-4.477 10-10 10S2 17.523 2 12 6.477 2 12 2s10 4.477 10 10Z"></path></svg>Tick the box to continue.</p>
+</span>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: var(--spacing-lg)">
+<span data-if="agreed" style="display: none">
+<button type="button" class="pri" data-click="toNxt" style="display: flex; align-items: center; justify-content: center; width: 100%; box-sizing: border-box; padding: var(--spacing-lg) calc(var(--spacing) * 4.5); border-radius: var(--radius-md); font-family: var(--font-body); font-size: var(--text-md); line-height: var(--text-md--line-height); font-weight: var(--font-weight-semibold); text-decoration: none; cursor: pointer; border: 1px solid transparent; background: var(--bg-brand-solid); color: var(--text-primary_on-brand); box-shadow: var(--shadow-xs-skeuomorphic)">Continue to NxtWave Login</button>
+</span>
+<span data-if="notAgreed" style="display: none">
+<button class="pri" type="button" data-click="askToTick" style="display: flex; align-items: center; justify-content: center; width: 100%; box-sizing: border-box; padding: var(--spacing-lg) calc(var(--spacing) * 4.5); border-radius: var(--radius-md); font-family: var(--font-body); font-size: var(--text-md); line-height: var(--text-md--line-height); font-weight: var(--font-weight-semibold); text-decoration: none; cursor: pointer; border: 1px solid transparent; background: var(--bg-brand-solid); color: var(--text-primary_on-brand); box-shadow: var(--shadow-xs-skeuomorphic)">Continue to NxtWave Login</button>
+</span>
+<button type="button" class="sec" data-click="restart" style="display: flex; align-items: center; justify-content: center; width: 100%; box-sizing: border-box; padding: var(--spacing-lg) calc(var(--spacing) * 4.5); border-radius: var(--radius-md); font-family: var(--font-body); font-size: var(--text-md); line-height: var(--text-md--line-height); font-weight: var(--font-weight-semibold); text-decoration: none; cursor: pointer; border: 1px solid var(--border-primary); background: var(--bg-primary); color: var(--text-secondary); box-shadow: var(--shadow-xs)">Log Out and Change Email</button>
+</div>
+</section>
+
+</main>
+</div>
+</span>
+<span data-if="is_nxt" style="display: none">
+<div style="min-height: 900px; box-sizing: border-box; padding: 24px 16px; background: #23031F; color: #FFFFFF; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 40px">
+<div style="width: 100%; box-sizing: border-box; max-width: 420px; padding: 1px; border-radius: 21px; background: linear-gradient(90deg, #F78A66, #C944CE)">
+<div style="padding: 32px; border-radius: 20px; background: #4F2945; display: flex; flex-direction: column; gap: 24px">
+<h1 style="margin: 0; font-size: 32px; line-height: 40px; font-weight: 600">Login / Sign up</h1>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 14px; line-height: 20px; font-weight: 500">Mobile Number</span>
+<div style="height: 48px; box-sizing: border-box; padding: 0 16px; border: 1px solid #CBD5E1; border-radius: 8px; display: flex; align-items: center; gap: 12px; font-size: 16px"><span>IN</span><span data-text="mobile"></span></div>
+</div>
+<span data-if="askNumber" style="display: none">
+<button type="button" data-click="sendCode" style="width: 100%; height: 48px; border: 0; border-radius: 12px; background: linear-gradient(90deg, #F78967, #E87486 40%, #C944CE); color: #FFFFFF; font-family: inherit; font-size: 16px; font-weight: 600; cursor: pointer">GET OTP</button>
+</span>
+<span data-if="askCode" style="display: none">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 14px; line-height: 20px; font-weight: 500">One Time Password</span>
+<div style="display: flex; gap: 8px"><span style="flex: 1; height: 52px; box-sizing: border-box; border: 1px solid #CBD5E1; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 600">4</span><span style="flex: 1; height: 52px; box-sizing: border-box; border: 1px solid #CBD5E1; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 600">8</span><span style="flex: 1; height: 52px; box-sizing: border-box; border: 1px solid #CBD5E1; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 600">2</span><span style="flex: 1; height: 52px; box-sizing: border-box; border: 1px solid #CBD5E1; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 600">1</span><span style="flex: 1; height: 52px; box-sizing: border-box; border: 1px solid #CBD5E1; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 600">9</span><span style="flex: 1; height: 52px; box-sizing: border-box; border: 1px solid #CBD5E1; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 600">6</span></div>
+</div>
+<button type="button" data-click="nxtDone" style="width: 100%; height: 48px; border: 0; border-radius: 12px; background: linear-gradient(90deg, #F78967, #E87486 40%, #C944CE); color: #FFFFFF; font-family: inherit; font-size: 16px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; text-decoration: none; color: #FFFFFF">Verify &amp; Login</button>
+</span>
+</div>
+</div>
+</div>
+</span>
+<span data-if="is_confirm" style="display: none">
+<div data-product="topin-tech" data-theme="light" style="min-height: 900px; box-sizing: border-box; padding: 0 var(--spacing-xl) var(--spacing-3xl); background: var(--bg-primary); font-family: var(--font-body); display: flex; flex-direction: column; align-items: center; justify-content: flex-start">
+
+<header style="flex: none; width: 100%; box-sizing: border-box; padding: var(--spacing-lg) 0 var(--spacing-xl); display: flex; flex-direction: column; align-items: center; gap: var(--spacing-3xl)">
+<img src="assets/topin-logo.svg" alt="topin.tech" style="display: block; height: var(--spacing-4xl); width: auto">
+<ol aria-label="Linking steps" style="list-style: none; margin: 0; padding: 0; width: 100%; max-width: var(--width-xl); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--spacing-xl); font-size: var(--text-sm); line-height: var(--text-sm--line-height); font-weight: var(--font-weight-semibold)">
+<li style="display: flex; flex-direction: column; align-items: center; gap: var(--spacing-lg); text-align: center; color: var(--text-secondary)"><div style="position: relative; width: 100%; display: flex; justify-content: center"><span role="img" aria-label="Done" style="position: relative; z-index: 1; box-sizing: border-box; width: var(--spacing-3xl); height: var(--spacing-3xl); border-radius: var(--radius-full); display: flex; align-items: center; justify-content: center; background: var(--bg-brand-solid)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; width: var(--spacing-lg); height: var(--spacing-lg); color: var(--fg-white)"><path d="M20 6 9 17l-5-5"></path></svg></span><span aria-hidden="true" style="position: absolute; top: 50%; left: 50%; width: calc(100% + var(--spacing-xl)); transform: translateY(-50%); border-top: var(--spacing-xxs) solid var(--fg-brand-primary)"></span></div><span>Topin Login</span></li>
+<li style="display: flex; flex-direction: column; align-items: center; gap: var(--spacing-lg); text-align: center; color: var(--text-secondary)"><div style="position: relative; width: 100%; display: flex; justify-content: center"><span role="img" aria-label="Done" style="position: relative; z-index: 1; box-sizing: border-box; width: var(--spacing-3xl); height: var(--spacing-3xl); border-radius: var(--radius-full); display: flex; align-items: center; justify-content: center; background: var(--bg-brand-solid)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; width: var(--spacing-lg); height: var(--spacing-lg); color: var(--fg-white)"><path d="M20 6 9 17l-5-5"></path></svg></span><span aria-hidden="true" style="position: absolute; top: 50%; left: 50%; width: calc(100% + var(--spacing-xl)); transform: translateY(-50%); border-top: var(--spacing-xxs) solid var(--fg-brand-primary)"></span></div><span>NxtWave Login</span></li>
+<li aria-current="step" style="display: flex; flex-direction: column; align-items: center; gap: var(--spacing-lg); text-align: center; color: var(--text-brand-secondary)"><div style="position: relative; width: 100%; display: flex; justify-content: center"><span aria-hidden="true" style="position: relative; z-index: 1; box-sizing: border-box; width: var(--spacing-3xl); height: var(--spacing-3xl); border-radius: var(--radius-full); display: flex; align-items: center; justify-content: center; background: var(--bg-brand-solid); box-shadow: 0 0 0 var(--spacing-xxs) var(--bg-primary), 0 0 0 var(--spacing-xs) var(--focus-ring)"><span style="width: var(--spacing-md); height: var(--spacing-md); border-radius: var(--radius-full); background: var(--fg-white)"></span></span></div><span>Confirm Account</span></li>
+</ol>
+</header>
+
+<main style="width: 100%; max-width: var(--width-3xl); box-sizing: border-box; padding: var(--spacing-7xl); background: var(--bg-tertiary); border-radius: var(--radius-2xl); display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--spacing-7xl)">
+
+<section style="flex: 1 1 var(--width-sm); min-width: 0; display: flex; flex-direction: column; gap: var(--spacing-4xl)">
+<div style="display: flex; flex-direction: column; gap: var(--spacing-lg)">
+<h1 style="margin: 0; font-family: var(--font-display); font-size: var(--text-display-md); line-height: var(--text-display-md--line-height); font-weight: var(--font-weight-semibold); letter-spacing: -0.02em; color: var(--text-primary)">Is This Your NxtWave Account?</h1>
+<p style="margin: 0; font-size: var(--text-lg); line-height: var(--text-lg--line-height); font-weight: var(--font-weight-normal); color: var(--text-tertiary)">Check the details before you link. Your assessment results will sync to this account.</p>
+</div>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--spacing-3xl)">
+<li style="display: flex; align-items: flex-start; gap: var(--spacing-xl)">
+<span style="flex: none; padding-top: var(--spacing-xxs)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; width: var(--spacing-3xl); height: var(--spacing-3xl); color: var(--fg-brand-primary); display: block"><path d="M20 6 9 17l-5-5"></path></svg></span>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--spacing-xs)">
+<h2 style="margin: 0; font-size: var(--text-lg); line-height: var(--text-lg--line-height); font-weight: var(--font-weight-semibold); color: var(--text-primary)">Check the Mobile Number</h2>
+<p style="margin: 0; font-size: var(--text-md); line-height: var(--text-md--line-height); font-weight: var(--font-weight-normal); color: var(--text-tertiary)">Have two? This should be the one registered on the learning platform.</p>
+</div>
+</li>
+<li style="display: flex; align-items: flex-start; gap: var(--spacing-xl)">
+<span style="flex: none; padding-top: var(--spacing-xxs)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; width: var(--spacing-3xl); height: var(--spacing-3xl); color: var(--fg-brand-primary); display: block"><path d="M20 6 9 17l-5-5"></path></svg></span>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--spacing-xs)">
+<h2 style="margin: 0; font-size: var(--text-lg); line-height: var(--text-lg--line-height); font-weight: var(--font-weight-semibold); color: var(--text-primary)">Linking Is Permanent</h2>
+<p style="margin: 0; font-size: var(--text-md); line-height: var(--text-md--line-height); font-weight: var(--font-weight-normal); color: var(--text-tertiary)">All your future assessment results will sync to this account.</p>
+</div>
+</li>
+</ul>
+</section>
+
+<section aria-label="Confirm account" style="flex: 1 1 var(--width-xs); max-width: var(--width-md); min-width: 0; box-sizing: border-box; padding: var(--spacing-4xl); background: var(--bg-primary); border: 1px solid var(--border-secondary); border-radius: var(--radius-xl); box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: var(--spacing-3xl)">
+<div role="group" aria-labelledby="confirm-nxtwave-account" style="display: flex; flex-direction: column; gap: var(--spacing-sm)">
+<div id="confirm-nxtwave-account" style="font-size: var(--text-sm); line-height: var(--text-sm--line-height); font-weight: var(--font-weight-medium); color: var(--text-secondary)">NxtWave Account You Logged In With</div>
+<div style="border: 1px solid var(--border-primary); border-radius: var(--radius-md); box-shadow: var(--shadow-xs)">
+<div style="display: flex; align-items: center; gap: var(--spacing-lg); padding: var(--spacing-xl)">
+<span aria-hidden="true" style="flex: none; width: var(--spacing-6xl); height: var(--spacing-6xl); box-sizing: border-box; border: 1px solid var(--border-secondary); border-radius: var(--radius-full); background: var(--bg-tertiary); display: flex; align-items: center; justify-content: center; font-size: var(--text-lg); line-height: var(--text-lg--line-height); font-weight: var(--font-weight-semibold); color: var(--text-quaternary)">A</span>
+<div style="min-width: 0"><h2 style="margin: 0; font-size: var(--text-md); line-height: var(--text-md--line-height); font-weight: var(--font-weight-semibold); color: var(--text-primary)">Ananya Reddy</h2><div style="font-size: var(--text-md); line-height: var(--text-md--line-height); font-weight: var(--font-weight-normal); color: var(--text-tertiary)"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%)">Mobile number </span>+91 9876543821</div></div>
+</div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: var(--spacing-sm)">
+<label style="display: flex; align-items: flex-start; gap: var(--spacing-lg); cursor: pointer">
+<span style="position: relative; flex: none; display: flex; padding-top: var(--spacing-xxs)">
+<input class="box" type="checkbox" data-checked="agreed" data-change="toggle" data-style="appearance: none; -webkit-appearance: none; display: block; box-sizing: border-box; margin: 0; width: var(--spacing-2xl); height: var(--spacing-2xl); border-radius: var(--radius-sm); border: 1px solid {{boxBorder}}; background: {{boxFill}}; cursor: pointer">
+<span data-if="agreed" style="display: none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; left: calc(var(--spacing) * 0.75); top: calc(var(--spacing) * 1.25); width: calc(var(--spacing) * 3.5); height: calc(var(--spacing) * 3.5); color: var(--fg-white); pointer-events: none"><path d="M20 6 9 17l-5-5"></path></svg></span>
+</span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--spacing-xxs)">
+<span style="font-size: var(--text-md); line-height: var(--text-md--line-height); font-weight: var(--font-weight-medium); color: var(--text-secondary)">This is my own account</span>
+</span>
+</label>
+<span data-if="showError" style="display: none">
+<p role="alert" style="margin: 0; display: flex; align-items: center; gap: var(--spacing-sm); font-size: var(--text-sm); line-height: var(--text-sm--line-height); font-weight: var(--font-weight-normal); color: var(--text-error-primary)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; width: var(--spacing-xl); height: var(--spacing-xl); color: currentColor"><path d="M12 16v-4m0-4h.01M22 12c0 5.523-4.477 10-10 10S2 17.523 2 12 6.477 2 12 2s10 4.477 10 10Z"></path></svg>Tick the box to continue.</p>
+</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: var(--spacing-lg)">
+<span data-if="agreed" style="display: none">
+<button type="button" class="pri" data-click="link" style="display: flex; align-items: center; justify-content: center; width: 100%; box-sizing: border-box; padding: var(--spacing-lg) calc(var(--spacing) * 4.5); border-radius: var(--radius-md); font-family: var(--font-body); font-size: var(--text-md); line-height: var(--text-md--line-height); font-weight: var(--font-weight-semibold); text-decoration: none; cursor: pointer; border: 1px solid transparent; background: var(--bg-brand-solid); color: var(--text-primary_on-brand); box-shadow: var(--shadow-xs-skeuomorphic)">Link My Account</button>
+</span>
+<span data-if="notAgreed" style="display: none">
+<button class="pri" type="button" data-click="askToTick" style="display: flex; align-items: center; justify-content: center; width: 100%; box-sizing: border-box; padding: var(--spacing-lg) calc(var(--spacing) * 4.5); border-radius: var(--radius-md); font-family: var(--font-body); font-size: var(--text-md); line-height: var(--text-md--line-height); font-weight: var(--font-weight-semibold); text-decoration: none; cursor: pointer; border: 1px solid transparent; background: var(--bg-brand-solid); color: var(--text-primary_on-brand); box-shadow: var(--shadow-xs-skeuomorphic)">Link My Account</button>
+</span>
+<button type="button" class="sec" data-click="notMine" style="display: flex; align-items: center; justify-content: center; width: 100%; box-sizing: border-box; padding: var(--spacing-lg) calc(var(--spacing) * 4.5); border-radius: var(--radius-md); font-family: var(--font-body); font-size: var(--text-md); line-height: var(--text-md--line-height); font-weight: var(--font-weight-semibold); text-decoration: none; cursor: pointer; border: 1px solid var(--border-primary); background: var(--bg-primary); color: var(--text-secondary); box-shadow: var(--shadow-xs)">This Isn't My Account</button>
+</div>
+</section>
+
+</main>
+</div>
+</span>
+<span data-if="is_existing" style="display: none">
+<div data-product="topin-tech" data-theme="light" style="min-height: 900px; box-sizing: border-box; padding: 0 var(--spacing-xl) var(--spacing-3xl); background: var(--bg-primary); font-family: var(--font-body); display: flex; flex-direction: column; align-items: center; justify-content: flex-start">
+
+<header style="flex: none; width: 100%; box-sizing: border-box; padding: var(--spacing-lg) 0 var(--spacing-xl); display: flex; flex-direction: column; align-items: center; gap: var(--spacing-3xl)">
+<img src="assets/topin-logo.svg" alt="topin.tech" style="display: block; height: var(--spacing-4xl); width: auto">
+<ol aria-label="Linking steps" style="list-style: none; margin: 0; padding: 0; width: 100%; max-width: var(--width-xl); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--spacing-xl); font-size: var(--text-sm); line-height: var(--text-sm--line-height); font-weight: var(--font-weight-semibold)">
+<li style="display: flex; flex-direction: column; align-items: center; gap: var(--spacing-lg); text-align: center; color: var(--text-secondary)"><div style="position: relative; width: 100%; display: flex; justify-content: center"><span role="img" aria-label="Done" style="position: relative; z-index: 1; box-sizing: border-box; width: var(--spacing-3xl); height: var(--spacing-3xl); border-radius: var(--radius-full); display: flex; align-items: center; justify-content: center; background: var(--bg-brand-solid)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; width: var(--spacing-lg); height: var(--spacing-lg); color: var(--fg-white)"><path d="M20 6 9 17l-5-5"></path></svg></span><span aria-hidden="true" style="position: absolute; top: 50%; left: 50%; width: calc(100% + var(--spacing-xl)); transform: translateY(-50%); border-top: var(--spacing-xxs) solid var(--fg-brand-primary)"></span></div><span>Topin Login</span></li>
+<li style="display: flex; flex-direction: column; align-items: center; gap: var(--spacing-lg); text-align: center; color: var(--text-secondary)"><div style="position: relative; width: 100%; display: flex; justify-content: center"><span role="img" aria-label="Done" style="position: relative; z-index: 1; box-sizing: border-box; width: var(--spacing-3xl); height: var(--spacing-3xl); border-radius: var(--radius-full); display: flex; align-items: center; justify-content: center; background: var(--bg-brand-solid)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; width: var(--spacing-lg); height: var(--spacing-lg); color: var(--fg-white)"><path d="M20 6 9 17l-5-5"></path></svg></span><span aria-hidden="true" style="position: absolute; top: 50%; left: 50%; width: calc(100% + var(--spacing-xl)); transform: translateY(-50%); border-top: var(--spacing-xxs) solid var(--fg-brand-primary)"></span></div><span>NxtWave Login</span></li>
+<li aria-current="step" style="display: flex; flex-direction: column; align-items: center; gap: var(--spacing-lg); text-align: center; color: var(--text-brand-secondary)"><div style="position: relative; width: 100%; display: flex; justify-content: center"><span aria-hidden="true" style="position: relative; z-index: 1; box-sizing: border-box; width: var(--spacing-3xl); height: var(--spacing-3xl); border-radius: var(--radius-full); display: flex; align-items: center; justify-content: center; background: var(--bg-brand-solid); box-shadow: 0 0 0 var(--spacing-xxs) var(--bg-primary), 0 0 0 var(--spacing-xs) var(--focus-ring)"><span style="width: var(--spacing-md); height: var(--spacing-md); border-radius: var(--radius-full); background: var(--fg-white)"></span></span></div><span>Confirm Account</span></li>
+</ol>
+</header>
+
+<main style="width: 100%; max-width: var(--width-3xl); box-sizing: border-box; padding: var(--spacing-7xl); background: var(--bg-tertiary); border-radius: var(--radius-2xl); display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--spacing-7xl)">
+
+<section style="flex: 1 1 var(--width-sm); min-width: 0; display: flex; flex-direction: column; gap: var(--spacing-4xl)">
+<div style="display: flex; flex-direction: column; gap: var(--spacing-lg)">
+<h1 style="margin: 0; font-family: var(--font-display); font-size: var(--text-display-md); line-height: var(--text-display-md--line-height); font-weight: var(--font-weight-semibold); letter-spacing: -0.02em; color: var(--text-primary)">Is This Your NxtWave Account?</h1>
+<p style="margin: 0; font-size: var(--text-lg); line-height: var(--text-lg--line-height); font-weight: var(--font-weight-normal); color: var(--text-tertiary)">Check the details before you link. Your assessment results will sync to this account.</p>
+</div>
+<div role="note" style="padding: var(--spacing-xl); border: 1px solid var(--border-primary); border-radius: var(--radius-xl); background: var(--bg-primary_alt); box-shadow: var(--shadow-xs); display: flex; align-items: flex-start; gap: var(--spacing-xl)">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; width: var(--spacing-2xl); height: var(--spacing-2xl); color: var(--fg-warning-primary)"><path d="M12 9v4m0 4h.01M10.615 3.892 2.39 18.098c-.456.788-.684 1.182-.65 1.506a1 1 0 0 0 .406.705c.263.191.718.191 1.629.191h16.45c.91 0 1.365 0 1.628-.191a1 1 0 0 0 .407-.705c.034-.324-.195-.718-.65-1.506L13.383 3.892c-.454-.785-.681-1.178-.978-1.31a1 1 0 0 0-.813 0c-.296.132-.523.525-.978 1.31Z"></path></svg>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--spacing-xs)">
+<div style="font-size: var(--text-sm); line-height: var(--text-sm--line-height); font-weight: var(--font-weight-semibold); color: var(--text-secondary)">This account was already logged in on this browser</div>
+<p style="margin: 0; font-size: var(--text-sm); line-height: var(--text-sm--line-height); font-weight: var(--font-weight-normal); color: var(--text-tertiary)">You weren't asked for a login code, so it may belong to someone else who used this device.</p>
+</div>
+</div>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--spacing-3xl)">
+<li style="display: flex; align-items: flex-start; gap: var(--spacing-xl)">
+<span style="flex: none; padding-top: var(--spacing-xxs)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; width: var(--spacing-3xl); height: var(--spacing-3xl); color: var(--fg-brand-primary); display: block"><path d="M20 6 9 17l-5-5"></path></svg></span>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--spacing-xs)">
+<h2 style="margin: 0; font-size: var(--text-lg); line-height: var(--text-lg--line-height); font-weight: var(--font-weight-semibold); color: var(--text-primary)">Linking Is Permanent</h2>
+<p style="margin: 0; font-size: var(--text-md); line-height: var(--text-md--line-height); font-weight: var(--font-weight-normal); color: var(--text-tertiary)">All your future assessment results will sync to this account.</p>
+</div>
+</li>
+</ul>
+</section>
+
+<section aria-label="Confirm account" style="flex: 1 1 var(--width-xs); max-width: var(--width-md); min-width: 0; box-sizing: border-box; padding: var(--spacing-4xl); background: var(--bg-primary); border: 1px solid var(--border-secondary); border-radius: var(--radius-xl); box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: var(--spacing-3xl)">
+<div role="group" aria-labelledby="existing-nxtwave-account" style="display: flex; flex-direction: column; gap: var(--spacing-sm)">
+<div id="existing-nxtwave-account" style="font-size: var(--text-sm); line-height: var(--text-sm--line-height); font-weight: var(--font-weight-medium); color: var(--text-secondary)">NxtWave Account Found on This Browser</div>
+<div style="border: 1px solid var(--border-primary); border-radius: var(--radius-md); box-shadow: var(--shadow-xs)">
+<div style="display: flex; align-items: center; gap: var(--spacing-lg); padding: var(--spacing-xl)">
+<span aria-hidden="true" style="flex: none; width: var(--spacing-6xl); height: var(--spacing-6xl); box-sizing: border-box; border: 1px solid var(--border-secondary); border-radius: var(--radius-full); background: var(--bg-tertiary); display: flex; align-items: center; justify-content: center; font-size: var(--text-lg); line-height: var(--text-lg--line-height); font-weight: var(--font-weight-semibold); color: var(--text-quaternary)">R</span>
+<div style="min-width: 0"><h2 style="margin: 0; font-size: var(--text-md); line-height: var(--text-md--line-height); font-weight: var(--font-weight-semibold); color: var(--text-primary)">Rahul Kumar</h2><div style="font-size: var(--text-md); line-height: var(--text-md--line-height); font-weight: var(--font-weight-normal); color: var(--text-tertiary)"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%)">Mobile number </span>+91 7012345314</div></div>
+</div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: var(--spacing-sm)">
+<label style="display: flex; align-items: flex-start; gap: var(--spacing-lg); cursor: pointer">
+<span style="position: relative; flex: none; display: flex; padding-top: var(--spacing-xxs)">
+<input class="box" type="checkbox" data-checked="agreed" data-change="toggle" data-style="appearance: none; -webkit-appearance: none; display: block; box-sizing: border-box; margin: 0; width: var(--spacing-2xl); height: var(--spacing-2xl); border-radius: var(--radius-sm); border: 1px solid {{boxBorder}}; background: {{boxFill}}; cursor: pointer">
+<span data-if="agreed" style="display: none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; left: calc(var(--spacing) * 0.75); top: calc(var(--spacing) * 1.25); width: calc(var(--spacing) * 3.5); height: calc(var(--spacing) * 3.5); color: var(--fg-white); pointer-events: none"><path d="M20 6 9 17l-5-5"></path></svg></span>
+</span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--spacing-xxs)">
+<span style="font-size: var(--text-md); line-height: var(--text-md--line-height); font-weight: var(--font-weight-medium); color: var(--text-secondary)">This is my own account</span>
+</span>
+</label>
+<span data-if="showError" style="display: none">
+<p role="alert" style="margin: 0; display: flex; align-items: center; gap: var(--spacing-sm); font-size: var(--text-sm); line-height: var(--text-sm--line-height); font-weight: var(--font-weight-normal); color: var(--text-error-primary)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; width: var(--spacing-xl); height: var(--spacing-xl); color: currentColor"><path d="M12 16v-4m0-4h.01M22 12c0 5.523-4.477 10-10 10S2 17.523 2 12 6.477 2 12 2s10 4.477 10 10Z"></path></svg>Tick the box to continue.</p>
+</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: var(--spacing-lg)">
+<span data-if="agreed" style="display: none">
+<button type="button" class="pri" data-click="link" style="display: flex; align-items: center; justify-content: center; width: 100%; box-sizing: border-box; padding: var(--spacing-lg) calc(var(--spacing) * 4.5); border-radius: var(--radius-md); font-family: var(--font-body); font-size: var(--text-md); line-height: var(--text-md--line-height); font-weight: var(--font-weight-semibold); text-decoration: none; cursor: pointer; border: 1px solid transparent; background: var(--bg-brand-solid); color: var(--text-primary_on-brand); box-shadow: var(--shadow-xs-skeuomorphic)">Yes, Link This Account</button>
+</span>
+<span data-if="notAgreed" style="display: none">
+<button class="pri" type="button" data-click="askToTick" style="display: flex; align-items: center; justify-content: center; width: 100%; box-sizing: border-box; padding: var(--spacing-lg) calc(var(--spacing) * 4.5); border-radius: var(--radius-md); font-family: var(--font-body); font-size: var(--text-md); line-height: var(--text-md--line-height); font-weight: var(--font-weight-semibold); text-decoration: none; cursor: pointer; border: 1px solid transparent; background: var(--bg-brand-solid); color: var(--text-primary_on-brand); box-shadow: var(--shadow-xs-skeuomorphic)">Yes, Link This Account</button>
+</span>
+<button type="button" class="sec" data-click="notMine" style="display: flex; align-items: center; justify-content: center; width: 100%; box-sizing: border-box; padding: var(--spacing-lg) calc(var(--spacing) * 4.5); border-radius: var(--radius-md); font-family: var(--font-body); font-size: var(--text-md); line-height: var(--text-md--line-height); font-weight: var(--font-weight-semibold); text-decoration: none; cursor: pointer; border: 1px solid var(--border-primary); background: var(--bg-primary); color: var(--text-secondary); box-shadow: var(--shadow-xs)">Not Me, Switch Account</button>
+</div>
+</section>
+
+</main>
+</div>
+</span>
+<span data-if="is_linked" style="display: none">
+<div data-product="topin-tech" data-theme="light" style="min-height: 900px; box-sizing: border-box; padding: 0 var(--spacing-xl) var(--spacing-3xl); background: var(--bg-primary); font-family: var(--font-body); display: flex; flex-direction: column; align-items: center; justify-content: flex-start">
+
+<header style="flex: none; width: 100%; box-sizing: border-box; padding: var(--spacing-lg) 0 var(--spacing-xl); display: flex; flex-direction: column; align-items: center; gap: var(--spacing-3xl)">
+<img src="assets/topin-logo.svg" alt="topin.tech" style="display: block; height: var(--spacing-4xl); width: auto">
+<ol aria-label="Linking steps" style="list-style: none; margin: 0; padding: 0; width: 100%; max-width: var(--width-xl); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--spacing-xl); font-size: var(--text-sm); line-height: var(--text-sm--line-height); font-weight: var(--font-weight-semibold)">
+<li style="display: flex; flex-direction: column; align-items: center; gap: var(--spacing-lg); text-align: center; color: var(--text-secondary)"><div style="position: relative; width: 100%; display: flex; justify-content: center"><span role="img" aria-label="Done" style="position: relative; z-index: 1; box-sizing: border-box; width: var(--spacing-3xl); height: var(--spacing-3xl); border-radius: var(--radius-full); display: flex; align-items: center; justify-content: center; background: var(--bg-brand-solid)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; width: var(--spacing-lg); height: var(--spacing-lg); color: var(--fg-white)"><path d="M20 6 9 17l-5-5"></path></svg></span><span aria-hidden="true" style="position: absolute; top: 50%; left: 50%; width: calc(100% + var(--spacing-xl)); transform: translateY(-50%); border-top: var(--spacing-xxs) solid var(--fg-brand-primary)"></span></div><span>Topin Login</span></li>
+<li style="display: flex; flex-direction: column; align-items: center; gap: var(--spacing-lg); text-align: center; color: var(--text-secondary)"><div style="position: relative; width: 100%; display: flex; justify-content: center"><span role="img" aria-label="Done" style="position: relative; z-index: 1; box-sizing: border-box; width: var(--spacing-3xl); height: var(--spacing-3xl); border-radius: var(--radius-full); display: flex; align-items: center; justify-content: center; background: var(--bg-brand-solid)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; width: var(--spacing-lg); height: var(--spacing-lg); color: var(--fg-white)"><path d="M20 6 9 17l-5-5"></path></svg></span><span aria-hidden="true" style="position: absolute; top: 50%; left: 50%; width: calc(100% + var(--spacing-xl)); transform: translateY(-50%); border-top: var(--spacing-xxs) solid var(--fg-brand-primary)"></span></div><span>NxtWave Login</span></li>
+<li style="display: flex; flex-direction: column; align-items: center; gap: var(--spacing-lg); text-align: center; color: var(--text-secondary)"><div style="position: relative; width: 100%; display: flex; justify-content: center"><span role="img" aria-label="Done" style="position: relative; z-index: 1; box-sizing: border-box; width: var(--spacing-3xl); height: var(--spacing-3xl); border-radius: var(--radius-full); display: flex; align-items: center; justify-content: center; background: var(--bg-brand-solid)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; width: var(--spacing-lg); height: var(--spacing-lg); color: var(--fg-white)"><path d="M20 6 9 17l-5-5"></path></svg></span></div><span>Confirm Account</span></li>
+</ol>
+</header>
+
+<main style="width: 100%; max-width: var(--width-3xl); box-sizing: border-box; padding: var(--spacing-7xl); background: var(--bg-tertiary); border-radius: var(--radius-2xl); display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--spacing-7xl)">
+
+<section style="flex: 1 1 var(--width-sm); min-width: 0; display: flex; flex-direction: column; gap: var(--spacing-4xl)">
+<div style="display: flex; flex-direction: column; gap: var(--spacing-lg)">
+<h1 style="margin: 0; font-family: var(--font-display); font-size: var(--text-display-md); line-height: var(--text-display-md--line-height); font-weight: var(--font-weight-semibold); letter-spacing: -0.02em; color: var(--text-primary)">Your Account Is Linked</h1>
+<p style="margin: 0; font-size: var(--text-lg); line-height: var(--text-lg--line-height); font-weight: var(--font-weight-normal); color: var(--text-tertiary)">Your assessment results will now sync to your NxtWave Learning Platform profile.</p>
+</div>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--spacing-3xl)">
+<li style="display: flex; align-items: flex-start; gap: var(--spacing-xl)">
+<span style="flex: none; padding-top: var(--spacing-xxs)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; width: var(--spacing-3xl); height: var(--spacing-3xl); color: var(--fg-brand-primary); display: block"><path d="M20 6 9 17l-5-5"></path></svg></span>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--spacing-xs)">
+<h2 style="margin: 0; font-size: var(--text-lg); line-height: var(--text-lg--line-height); font-weight: var(--font-weight-semibold); color: var(--text-primary)">Upcoming Assessments Are Ready</h2>
+<p style="margin: 0; font-size: var(--text-md); line-height: var(--text-md--line-height); font-weight: var(--font-weight-normal); color: var(--text-tertiary)">You can take them as soon as you log in.</p>
+</div>
+</li>
+<li style="display: flex; align-items: flex-start; gap: var(--spacing-xl)">
+<span style="flex: none; padding-top: var(--spacing-xxs)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; width: var(--spacing-3xl); height: var(--spacing-3xl); color: var(--fg-brand-primary); display: block"><path d="M20 6 9 17l-5-5"></path></svg></span>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--spacing-xs)">
+<h2 style="margin: 0; font-size: var(--text-lg); line-height: var(--text-lg--line-height); font-weight: var(--font-weight-semibold); color: var(--text-primary)">Past Reports Are Moving Over</h2>
+<p style="margin: 0; font-size: var(--text-md); line-height: var(--text-md--line-height); font-weight: var(--font-weight-normal); color: var(--text-tertiary)">They may take a few moments to appear.</p>
+</div>
+</li>
+<li style="display: flex; align-items: flex-start; gap: var(--spacing-xl)">
+<span style="flex: none; padding-top: var(--spacing-xxs)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; width: var(--spacing-3xl); height: var(--spacing-3xl); color: var(--fg-brand-primary); display: block"><path d="M20 6 9 17l-5-5"></path></svg></span>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--spacing-xs)">
+<h2 style="margin: 0; font-size: var(--text-lg); line-height: var(--text-lg--line-height); font-weight: var(--font-weight-semibold); color: var(--text-primary)">No Need to Link Again</h2>
+<p style="margin: 0; font-size: var(--text-md); line-height: var(--text-md--line-height); font-weight: var(--font-weight-normal); color: var(--text-tertiary)">This was a one-time step.</p>
+</div>
+</li>
+</ul>
+</section>
+
+<section aria-label="Linked account" style="flex: 1 1 var(--width-xs); max-width: var(--width-md); min-width: 0; box-sizing: border-box; padding: var(--spacing-4xl); background: var(--bg-primary); border: 1px solid var(--border-secondary); border-radius: var(--radius-xl); box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: var(--spacing-3xl)">
+<div role="group" aria-labelledby="linked-nxtwave-account" style="display: flex; flex-direction: column; gap: var(--spacing-sm)">
+<div id="linked-nxtwave-account" style="font-size: var(--text-sm); line-height: var(--text-sm--line-height); font-weight: var(--font-weight-medium); color: var(--text-secondary)">Your NxtWave Account</div>
+<div style="border: 1px solid var(--border-primary); border-radius: var(--radius-md); box-shadow: var(--shadow-xs)">
+<div style="display: flex; align-items: center; gap: var(--spacing-lg); padding: var(--spacing-xl)">
+<span aria-hidden="true" style="flex: none; width: var(--spacing-6xl); height: var(--spacing-6xl); box-sizing: border-box; border: 1px solid var(--border-secondary); border-radius: var(--radius-full); background: var(--bg-tertiary); display: flex; align-items: center; justify-content: center; font-size: var(--text-lg); line-height: var(--text-lg--line-height); font-weight: var(--font-weight-semibold); color: var(--text-quaternary)">A</span>
+<div style="min-width: 0"><h2 style="margin: 0; font-size: var(--text-md); line-height: var(--text-md--line-height); font-weight: var(--font-weight-semibold); color: var(--text-primary)">Ananya Reddy</h2><div style="font-size: var(--text-md); line-height: var(--text-md--line-height); font-weight: var(--font-weight-normal); color: var(--text-tertiary)"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%)">Mobile number </span>+91 9876543821</div></div>
+</div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: var(--spacing-sm)">
+<label for="linked-topin-email" style="font-size: var(--text-sm); line-height: var(--text-sm--line-height); font-weight: var(--font-weight-medium); color: var(--text-secondary)">Your Topin Login Email</label>
+<div style="display: flex; align-items: center; gap: var(--spacing-md); padding: calc(var(--spacing) * 2.5) calc(var(--spacing) * 3.5); background: var(--bg-primary); border: 1px solid var(--border-primary); border-radius: var(--radius-md); box-shadow: var(--shadow-xs)">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; width: var(--spacing-2xl); height: var(--spacing-2xl); color: var(--fg-quaternary)"><path d="m2 7 8.165 5.715c.661.463.992.695 1.351.784a2 2 0 0 0 .968 0c.36-.09.69-.32 1.351-.784L22 7M6.8 20h10.4c1.68 0 2.52 0 3.162-.327a3 3 0 0 0 1.311-1.311C22 17.72 22 16.88 22 15.2V8.8c0-1.68 0-2.52-.327-3.162a3 3 0 0 0-1.311-1.311C19.72 4 18.88 4 17.2 4H6.8c-1.68 0-2.52 0-3.162.327a3 3 0 0 0-1.311 1.311C2 6.28 2 7.12 2 8.8v6.4c0 1.68 0 2.52.327 3.162a3 3 0 0 0 1.311 1.311C4.28 20 5.12 20 6.8 20Z"></path></svg>
+<input id="linked-topin-email" type="email" readonly="" value="ananya.reddy@gmail.com" aria-describedby="linked-topin-email-hint" style="flex: 1; min-width: 0; padding: 0; border: 0; outline: none; background: transparent; font-family: var(--font-body); font-size: var(--text-md); line-height: var(--text-md--line-height); font-weight: var(--font-weight-normal); color: var(--text-primary)">
+</div>
+<p id="linked-topin-email-hint" style="margin: 0; font-size: var(--text-sm); line-height: var(--text-sm--line-height); font-weight: var(--font-weight-normal); color: var(--text-tertiary)">Use this email to log in for all future assessments. We've sent these details to it too.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: var(--spacing-lg)">
+<button type="button" class="pri" data-click="relogin" style="display: flex; align-items: center; justify-content: center; width: 100%; box-sizing: border-box; padding: var(--spacing-lg) calc(var(--spacing) * 4.5); border-radius: var(--radius-md); font-family: var(--font-body); font-size: var(--text-md); line-height: var(--text-md--line-height); font-weight: var(--font-weight-semibold); text-decoration: none; cursor: pointer; border: 1px solid transparent; background: var(--bg-brand-solid); color: var(--text-primary_on-brand); box-shadow: var(--shadow-xs-skeuomorphic)">Log In to Topin</button>
+<p style="margin: 0; font-size: var(--text-sm); line-height: var(--text-sm--line-height); font-weight: var(--font-weight-normal); color: var(--text-tertiary)">For security, you've been logged out on all devices.</p>
+</div>
+</section>
+
+</main>
+</div>
+</span>
+<span data-if="is_wrong" style="display: none">
+<div data-product="topin-tech" data-theme="light" style="min-height: 900px; box-sizing: border-box; padding: 0 var(--spacing-xl) var(--spacing-3xl); background: var(--bg-primary); font-family: var(--font-body); display: flex; flex-direction: column; align-items: center; justify-content: flex-start">
+
+<header style="flex: none; width: 100%; box-sizing: border-box; padding: var(--spacing-lg) 0 var(--spacing-xl); display: flex; flex-direction: column; align-items: center; gap: var(--spacing-3xl)">
+<img src="assets/topin-logo.svg" alt="topin.tech" style="display: block; height: var(--spacing-4xl); width: auto">
+<ol aria-label="Linking steps" style="list-style: none; margin: 0; padding: 0; width: 100%; max-width: var(--width-xl); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--spacing-xl); font-size: var(--text-sm); line-height: var(--text-sm--line-height); font-weight: var(--font-weight-semibold)">
+<li style="display: flex; flex-direction: column; align-items: center; gap: var(--spacing-lg); text-align: center; color: var(--text-secondary)"><div style="position: relative; width: 100%; display: flex; justify-content: center"><span role="img" aria-label="Done" style="position: relative; z-index: 1; box-sizing: border-box; width: var(--spacing-3xl); height: var(--spacing-3xl); border-radius: var(--radius-full); display: flex; align-items: center; justify-content: center; background: var(--bg-brand-solid)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; width: var(--spacing-lg); height: var(--spacing-lg); color: var(--fg-white)"><path d="M20 6 9 17l-5-5"></path></svg></span><span aria-hidden="true" style="position: absolute; top: 50%; left: 50%; width: calc(100% + var(--spacing-xl)); transform: translateY(-50%); border-top: var(--spacing-xxs) solid var(--fg-brand-primary)"></span></div><span>Topin Login</span></li>
+<li aria-current="step" style="display: flex; flex-direction: column; align-items: center; gap: var(--spacing-lg); text-align: center; color: var(--text-brand-secondary)"><div style="position: relative; width: 100%; display: flex; justify-content: center"><span aria-hidden="true" style="position: relative; z-index: 1; box-sizing: border-box; width: var(--spacing-3xl); height: var(--spacing-3xl); border-radius: var(--radius-full); display: flex; align-items: center; justify-content: center; background: var(--bg-brand-solid); box-shadow: 0 0 0 var(--spacing-xxs) var(--bg-primary), 0 0 0 var(--spacing-xs) var(--focus-ring)"><span style="width: var(--spacing-md); height: var(--spacing-md); border-radius: var(--radius-full); background: var(--fg-white)"></span></span><span aria-hidden="true" style="position: absolute; top: 50%; left: 50%; width: calc(100% + var(--spacing-xl)); transform: translateY(-50%); border-top: var(--spacing-xxs) solid var(--border-secondary)"></span></div><span>NxtWave Login</span></li>
+<li style="display: flex; flex-direction: column; align-items: center; gap: var(--spacing-lg); text-align: center; color: var(--text-secondary)"><div style="position: relative; width: 100%; display: flex; justify-content: center"><span aria-hidden="true" style="position: relative; z-index: 1; box-sizing: border-box; width: var(--spacing-3xl); height: var(--spacing-3xl); border-radius: var(--radius-full); display: flex; align-items: center; justify-content: center; background: var(--bg-primary); border: 1.5px solid var(--border-primary)"><span style="width: var(--spacing-md); height: var(--spacing-md); border-radius: var(--radius-full); background: var(--fg-quaternary)"></span></span></div><span>Confirm Account</span></li>
+</ol>
+</header>
+
+<main style="width: 100%; max-width: var(--width-3xl); box-sizing: border-box; padding: var(--spacing-7xl); background: var(--bg-tertiary); border-radius: var(--radius-2xl); display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--spacing-7xl)">
+
+<section style="flex: 1 1 var(--width-sm); min-width: 0; display: flex; flex-direction: column; gap: var(--spacing-4xl)">
+<div style="display: flex; flex-direction: column; gap: var(--spacing-lg)">
+<h1 style="margin: 0; font-family: var(--font-display); font-size: var(--text-display-md); line-height: var(--text-display-md--line-height); font-weight: var(--font-weight-semibold); letter-spacing: -0.02em; color: var(--text-primary)">Let's Switch to Your Own Account</h1>
+<p style="margin: 0; font-size: var(--text-lg); line-height: var(--text-lg--line-height); font-weight: var(--font-weight-normal); color: var(--text-tertiary)">Someone else's NxtWave account may be logged in on this browser, or you used a different mobile number.</p>
+</div>
+<ol style="list-style: none; margin: 0; padding: 0">
+<li style="display: flex; gap: var(--spacing-lg)">
+<div aria-hidden="true" style="flex: none; display: flex; flex-direction: column; align-items: center; gap: var(--spacing-sm); padding-bottom: var(--spacing-sm)"><span style="width: var(--spacing-3xl); height: var(--spacing-3xl); box-sizing: border-box; border: 1px solid var(--border-secondary); border-radius: var(--radius-full); background: var(--bg-primary); display: flex; align-items: center; justify-content: center; font-size: var(--text-sm); line-height: var(--text-sm--line-height); font-weight: var(--font-weight-semibold); color: var(--text-secondary)">1</span><span style="flex: 1; width: var(--spacing-xxs); background: var(--border-primary)"></span></div>
+<div style="flex: 1; min-width: 0; padding: var(--spacing-xxs) 0 var(--spacing-3xl)"><h2 style="margin: 0; font-size: var(--text-md); line-height: var(--text-md--line-height); font-weight: var(--font-weight-semibold); color: var(--text-secondary)">Log Out of This NxtWave Account</h2><p style="margin: 0; font-size: var(--text-md); line-height: var(--text-md--line-height); font-weight: var(--font-weight-normal); color: var(--text-tertiary)">The button does this for you on this browser.</p></div>
+</li>
+<li style="display: flex; gap: var(--spacing-lg)">
+<div aria-hidden="true" style="flex: none; display: flex; flex-direction: column; align-items: center; gap: var(--spacing-sm); padding-bottom: var(--spacing-sm)"><span style="width: var(--spacing-3xl); height: var(--spacing-3xl); box-sizing: border-box; border: 1px solid var(--border-secondary); border-radius: var(--radius-full); background: var(--bg-primary); display: flex; align-items: center; justify-content: center; font-size: var(--text-sm); line-height: var(--text-sm--line-height); font-weight: var(--font-weight-semibold); color: var(--text-secondary)">2</span><span style="flex: 1; width: var(--spacing-xxs); background: var(--border-primary)"></span></div>
+<div style="flex: 1; min-width: 0; padding: var(--spacing-xxs) 0 var(--spacing-3xl)"><h2 style="margin: 0; font-size: var(--text-md); line-height: var(--text-md--line-height); font-weight: var(--font-weight-semibold); color: var(--text-secondary)">Log In With Your Own Number</h2><p style="margin: 0; font-size: var(--text-md); line-height: var(--text-md--line-height); font-weight: var(--font-weight-normal); color: var(--text-tertiary)">Use the one registered on the learning platform.</p></div>
+</li>
+<li style="display: flex; gap: var(--spacing-lg)">
+<div aria-hidden="true" style="flex: none; display: flex; flex-direction: column; align-items: center; gap: var(--spacing-sm); padding-bottom: var(--spacing-sm)"><span style="width: var(--spacing-3xl); height: var(--spacing-3xl); box-sizing: border-box; border: 1px solid var(--border-secondary); border-radius: var(--radius-full); background: var(--bg-primary); display: flex; align-items: center; justify-content: center; font-size: var(--text-sm); line-height: var(--text-sm--line-height); font-weight: var(--font-weight-semibold); color: var(--text-secondary)">3</span></div>
+<div style="flex: 1; min-width: 0; padding: var(--spacing-xxs) 0 0"><h2 style="margin: 0; font-size: var(--text-md); line-height: var(--text-md--line-height); font-weight: var(--font-weight-semibold); color: var(--text-secondary)">Check Your Name and Number</h2><p style="margin: 0; font-size: var(--text-md); line-height: var(--text-md--line-height); font-weight: var(--font-weight-normal); color: var(--text-tertiary)">Then confirm to link.</p></div>
+</li>
+</ol>
+</section>
+
+<section aria-label="Actions" style="flex: 1 1 var(--width-xs); max-width: var(--width-md); min-width: 0; box-sizing: border-box; padding: var(--spacing-4xl); background: var(--bg-primary); border: 1px solid var(--border-secondary); border-radius: var(--radius-xl); box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: var(--spacing-3xl)">
+<div style="display: flex; flex-direction: column; gap: var(--spacing-md)"><h2 style="margin: 0; font-size: var(--text-xl); line-height: var(--text-xl--line-height); font-weight: var(--font-weight-semibold); color: var(--text-primary)">Nothing Has Been Linked Yet</h2><p style="margin: 0; font-size: var(--text-md); line-height: var(--text-md--line-height); font-weight: var(--font-weight-normal); color: var(--text-tertiary)">You can safely log out and try again.</p></div>
+<div style="display: flex; flex-direction: column; gap: var(--spacing-lg)">
+<button type="button" class="pri" data-click="retry" style="display: flex; align-items: center; justify-content: center; width: 100%; box-sizing: border-box; padding: var(--spacing-lg) calc(var(--spacing) * 4.5); border-radius: var(--radius-md); font-family: var(--font-body); font-size: var(--text-md); line-height: var(--text-md--line-height); font-weight: var(--font-weight-semibold); text-decoration: none; cursor: pointer; border: 1px solid transparent; background: var(--bg-brand-solid); color: var(--text-primary_on-brand); box-shadow: var(--shadow-xs-skeuomorphic)">Log Out and Try Again</button>
+<button type="button" class="sec" data-click="back" style="display: flex; align-items: center; justify-content: center; width: 100%; box-sizing: border-box; padding: var(--spacing-lg) calc(var(--spacing) * 4.5); border-radius: var(--radius-md); font-family: var(--font-body); font-size: var(--text-md); line-height: var(--text-md--line-height); font-weight: var(--font-weight-semibold); text-decoration: none; cursor: pointer; border: 1px solid var(--border-primary); background: var(--bg-primary); color: var(--text-secondary); box-shadow: var(--shadow-xs)">Back</button>
+</div>
+<p style="margin: 0; font-size: var(--text-sm); line-height: var(--text-sm--line-height); font-weight: var(--font-weight-normal); color: var(--text-tertiary)">Still seeing the wrong account? Open your assessment link in an incognito window and start again.</p>
+</section>
+
+</main>
+</div>
+</span>
+<span data-if="is_elsewhere" style="display: none">
+<div data-product="topin-tech" data-theme="light" style="min-height: 900px; box-sizing: border-box; padding: 0 var(--spacing-xl) var(--spacing-3xl); background: var(--bg-primary); font-family: var(--font-body); display: flex; flex-direction: column; align-items: center; justify-content: flex-start">
+
+<header style="flex: none; width: 100%; box-sizing: border-box; padding: var(--spacing-lg) 0 var(--spacing-xl); display: flex; flex-direction: column; align-items: center; gap: var(--spacing-3xl)">
+<img src="assets/topin-logo.svg" alt="topin.tech" style="display: block; height: var(--spacing-4xl); width: auto">
+<ol aria-label="Linking steps" style="list-style: none; margin: 0; padding: 0; width: 100%; max-width: var(--width-xl); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--spacing-xl); font-size: var(--text-sm); line-height: var(--text-sm--line-height); font-weight: var(--font-weight-semibold)">
+<li style="display: flex; flex-direction: column; align-items: center; gap: var(--spacing-lg); text-align: center; color: var(--text-secondary)"><div style="position: relative; width: 100%; display: flex; justify-content: center"><span role="img" aria-label="Done" style="position: relative; z-index: 1; box-sizing: border-box; width: var(--spacing-3xl); height: var(--spacing-3xl); border-radius: var(--radius-full); display: flex; align-items: center; justify-content: center; background: var(--bg-brand-solid)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; width: var(--spacing-lg); height: var(--spacing-lg); color: var(--fg-white)"><path d="M20 6 9 17l-5-5"></path></svg></span><span aria-hidden="true" style="position: absolute; top: 50%; left: 50%; width: calc(100% + var(--spacing-xl)); transform: translateY(-50%); border-top: var(--spacing-xxs) solid var(--fg-brand-primary)"></span></div><span>Topin Login</span></li>
+<li style="display: flex; flex-direction: column; align-items: center; gap: var(--spacing-lg); text-align: center; color: var(--text-secondary)"><div style="position: relative; width: 100%; display: flex; justify-content: center"><span role="img" aria-label="Done" style="position: relative; z-index: 1; box-sizing: border-box; width: var(--spacing-3xl); height: var(--spacing-3xl); border-radius: var(--radius-full); display: flex; align-items: center; justify-content: center; background: var(--bg-brand-solid)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; width: var(--spacing-lg); height: var(--spacing-lg); color: var(--fg-white)"><path d="M20 6 9 17l-5-5"></path></svg></span><span aria-hidden="true" style="position: absolute; top: 50%; left: 50%; width: calc(100% + var(--spacing-xl)); transform: translateY(-50%); border-top: var(--spacing-xxs) solid var(--fg-brand-primary)"></span></div><span>NxtWave Login</span></li>
+<li aria-current="step" style="display: flex; flex-direction: column; align-items: center; gap: var(--spacing-lg); text-align: center; color: var(--text-brand-secondary)"><div style="position: relative; width: 100%; display: flex; justify-content: center"><span aria-hidden="true" style="position: relative; z-index: 1; box-sizing: border-box; width: var(--spacing-3xl); height: var(--spacing-3xl); border-radius: var(--radius-full); display: flex; align-items: center; justify-content: center; background: var(--bg-brand-solid); box-shadow: 0 0 0 var(--spacing-xxs) var(--bg-primary), 0 0 0 var(--spacing-xs) var(--focus-ring)"><span style="width: var(--spacing-md); height: var(--spacing-md); border-radius: var(--radius-full); background: var(--fg-white)"></span></span></div><span>Confirm Account</span></li>
+</ol>
+</header>
+
+<main style="width: 100%; max-width: var(--width-3xl); box-sizing: border-box; padding: var(--spacing-7xl); background: var(--bg-tertiary); border-radius: var(--radius-2xl); display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--spacing-7xl)">
+
+<section style="flex: 1 1 var(--width-sm); min-width: 0; display: flex; flex-direction: column; gap: var(--spacing-4xl)">
+<div style="display: flex; flex-direction: column; gap: var(--spacing-lg)">
+<h1 style="margin: 0; font-family: var(--font-display); font-size: var(--text-display-md); line-height: var(--text-display-md--line-height); font-weight: var(--font-weight-semibold); letter-spacing: -0.02em; color: var(--text-primary)">This NxtWave Account Is Already Linked</h1>
+<p style="margin: 0; font-size: var(--text-lg); line-height: var(--text-lg--line-height); font-weight: var(--font-weight-normal); color: var(--text-tertiary)">Each NxtWave account can be linked to only one Topin email. This one is linked to another email.</p>
+</div>
+<dl style="margin: 0; display: flex; flex-direction: column; gap: var(--spacing-xl)"><div style="display: flex; flex-wrap: wrap; gap: var(--spacing-xs) var(--spacing-xl)"><dt style="flex: none; width: var(--spacing-11xl); font-size: var(--text-md); line-height: var(--text-md--line-height); font-weight: var(--font-weight-normal); color: var(--text-tertiary)">NxtWave account</dt><dd style="margin: 0; flex: 1; min-width: 0; overflow-wrap: anywhere; font-size: var(--text-md); line-height: var(--text-md--line-height); font-weight: var(--font-weight-semibold); color: var(--text-primary)">Karthik Rao, +91 ••••••6507</dd></div><div style="display: flex; flex-wrap: wrap; gap: var(--spacing-xs) var(--spacing-xl)"><dt style="flex: none; width: var(--spacing-11xl); font-size: var(--text-md); line-height: var(--text-md--line-height); font-weight: var(--font-weight-normal); color: var(--text-tertiary)">Linked Topin email</dt><dd style="margin: 0; flex: 1; min-width: 0; overflow-wrap: anywhere; font-size: var(--text-md); line-height: var(--text-md--line-height); font-weight: var(--font-weight-semibold); color: var(--text-primary)">ka•••••••@gmail.com</dd></div><div style="display: flex; flex-wrap: wrap; gap: var(--spacing-xs) var(--spacing-xl)"><dt style="flex: none; width: var(--spacing-11xl); font-size: var(--text-md); line-height: var(--text-md--line-height); font-weight: var(--font-weight-normal); color: var(--text-tertiary)">You&#39;re logged in as</dt><dd style="margin: 0; flex: 1; min-width: 0; overflow-wrap: anywhere; font-size: var(--text-md); line-height: var(--text-md--line-height); font-weight: var(--font-weight-semibold); color: var(--text-primary)">ananya.reddy@gmail.com</dd></div></dl>
+</section>
+
+<section aria-label="What would you like to do?" style="flex: 1 1 var(--width-xs); max-width: var(--width-md); min-width: 0; box-sizing: border-box; padding: var(--spacing-4xl); background: var(--bg-primary); border: 1px solid var(--border-secondary); border-radius: var(--radius-xl); box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: var(--spacing-3xl)">
+<div style="display: flex; flex-direction: column; gap: var(--spacing-xl)">
+<div style="display: flex; flex-direction: column; gap: var(--spacing-xs)"><h2 style="margin: 0; font-size: var(--text-lg); line-height: var(--text-lg--line-height); font-weight: var(--font-weight-semibold); color: var(--text-primary)">The Linked Email Is Mine</h2><p style="margin: 0; font-size: var(--text-md); line-height: var(--text-md--line-height); font-weight: var(--font-weight-normal); color: var(--text-tertiary)">Log in to Topin with that email, and use it for all future assessments.</p></div>
+<button type="button" class="pri" data-click="useLinked" style="display: flex; align-items: center; justify-content: center; width: 100%; box-sizing: border-box; padding: var(--spacing-lg) calc(var(--spacing) * 4.5); border-radius: var(--radius-md); font-family: var(--font-body); font-size: var(--text-md); line-height: var(--text-md--line-height); font-weight: var(--font-weight-semibold); text-decoration: none; cursor: pointer; border: 1px solid transparent; background: var(--bg-brand-solid); color: var(--text-primary_on-brand); box-shadow: var(--shadow-xs-skeuomorphic)">Log In With the Linked Email</button>
+</div>
+<div aria-hidden="true" style="height: 1px; background: var(--border-secondary)"></div>
+<div style="display: flex; flex-direction: column; gap: var(--spacing-xl)">
+<div style="display: flex; flex-direction: column; gap: var(--spacing-xs)"><h2 style="margin: 0; font-size: var(--text-lg); line-height: var(--text-lg--line-height); font-weight: var(--font-weight-semibold); color: var(--text-primary)">This Isn't My NxtWave Account</h2><p style="margin: 0; font-size: var(--text-md); line-height: var(--text-md--line-height); font-weight: var(--font-weight-normal); color: var(--text-tertiary)">You may be in someone else's account, or used a different number.</p></div>
+<button type="button" class="sec" data-click="notMine" style="display: flex; align-items: center; justify-content: center; width: 100%; box-sizing: border-box; padding: var(--spacing-lg) calc(var(--spacing) * 4.5); border-radius: var(--radius-md); font-family: var(--font-body); font-size: var(--text-md); line-height: var(--text-md--line-height); font-weight: var(--font-weight-semibold); text-decoration: none; cursor: pointer; border: 1px solid var(--border-primary); background: var(--bg-primary); color: var(--text-secondary); box-shadow: var(--shadow-xs)">Use a Different NxtWave Account</button>
+</div>
+<p style="margin: 0; font-size: var(--text-sm); line-height: var(--text-sm--line-height); font-weight: var(--font-weight-normal); color: var(--text-tertiary)">Neither is yours? <button type="button" style="display: inline; padding: 0; border: 0; background: none; font: inherit; color: var(--text-brand-secondary); text-decoration: underline; cursor: pointer; font-weight: var(--font-weight-semibold)">Contact support</button> with your mobile number and a screenshot of this page.</p>
+</section>
+
+</main>
+</div>
+</span>
+<span data-if="is_home" style="display: none">
+<div data-product="topin-tech" data-theme="light" style="min-height: 900px; box-sizing: border-box; padding: 0 var(--spacing-xl) var(--spacing-3xl); background: var(--bg-primary); font-family: var(--font-body); display: flex; flex-direction: column; align-items: center; justify-content: flex-start">
+
+<header style="flex: none; width: 100%; box-sizing: border-box; height: calc(var(--spacing) * 35); padding: var(--spacing-lg) 0 var(--spacing-xl); display: flex; flex-direction: column; align-items: center; gap: var(--spacing-3xl)">
+<img src="assets/topin-logo.svg" alt="topin.tech" style="display: block; height: var(--spacing-4xl); width: auto">
+</header>
+
+<main style="width: 100%; max-width: var(--width-3xl); box-sizing: border-box; padding: var(--spacing-7xl); background: var(--bg-tertiary); border-radius: var(--radius-2xl); display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--spacing-7xl)">
+
+<section style="flex: 1 1 var(--width-sm); min-width: 0; display: flex; flex-direction: column; gap: var(--spacing-4xl)">
+<div style="display: flex; flex-direction: column; gap: var(--spacing-lg)">
+<h1 style="margin: 0; font-family: var(--font-display); font-size: var(--text-display-md); line-height: var(--text-display-md--line-height); font-weight: var(--font-weight-semibold); letter-spacing: -0.02em; color: var(--text-primary)">Welcome to Topin Assessments</h1>
+<p style="margin: 0; font-size: var(--text-lg); line-height: var(--text-lg--line-height); font-weight: var(--font-weight-normal); color: var(--text-tertiary)">Your NxtWave account is already linked, so you can start right away.</p>
+</div>
+</section>
+
+<section aria-label="Start assessment" style="flex: 1 1 var(--width-xs); max-width: var(--width-md); min-width: 0; box-sizing: border-box; padding: var(--spacing-4xl); background: var(--bg-primary); border: 1px solid var(--border-secondary); border-radius: var(--radius-xl); box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: var(--spacing-3xl)">
+<div style="display: flex; flex-direction: column; gap: var(--spacing-sm)">
+<label for="home-topin-email" style="font-size: var(--text-sm); line-height: var(--text-sm--line-height); font-weight: var(--font-weight-medium); color: var(--text-secondary)">Your Topin Email</label>
+<div style="display: flex; align-items: center; gap: var(--spacing-md); padding: calc(var(--spacing) * 2.5) calc(var(--spacing) * 3.5); background: var(--bg-primary); border: 1px solid var(--border-primary); border-radius: var(--radius-md); box-shadow: var(--shadow-xs)">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; width: var(--spacing-2xl); height: var(--spacing-2xl); color: var(--fg-quaternary)"><path d="m2 7 8.165 5.715c.661.463.992.695 1.351.784a2 2 0 0 0 .968 0c.36-.09.69-.32 1.351-.784L22 7M6.8 20h10.4c1.68 0 2.52 0 3.162-.327a3 3 0 0 0 1.311-1.311C22 17.72 22 16.88 22 15.2V8.8c0-1.68 0-2.52-.327-3.162a3 3 0 0 0-1.311-1.311C19.72 4 18.88 4 17.2 4H6.8c-1.68 0-2.52 0-3.162.327a3 3 0 0 0-1.311 1.311C2 6.28 2 7.12 2 8.8v6.4c0 1.68 0 2.52.327 3.162a3 3 0 0 0 1.311 1.311C4.28 20 5.12 20 6.8 20Z"></path></svg>
+<input id="home-topin-email" type="email" readonly="" data-value="email" style="flex: 1; min-width: 0; padding: 0; border: 0; outline: none; background: transparent; font-family: var(--font-body); font-size: var(--text-md); line-height: var(--text-md--line-height); font-weight: var(--font-weight-normal); color: var(--text-primary)">
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: var(--spacing-lg)">
+<button class="pri" type="button" data-click="finish" style="display: flex; align-items: center; justify-content: center; width: 100%; box-sizing: border-box; padding: var(--spacing-lg) calc(var(--spacing) * 4.5); border-radius: var(--radius-md); font-family: var(--font-body); font-size: var(--text-md); line-height: var(--text-md--line-height); font-weight: var(--font-weight-semibold); text-decoration: none; cursor: pointer; border: 1px solid transparent; background: var(--bg-brand-solid); color: var(--text-primary_on-brand); box-shadow: var(--shadow-xs-skeuomorphic)">Start Assessment</button>
+</div>
+</section>
+
+</main>
+</div>
+</span>
+<div data-product="topin-tech" data-theme="light" style="position: absolute; left: var(--spacing-3xl); bottom: var(--spacing-3xl); z-index: 10; display: flex; flex-direction: column; align-items: flex-start; gap: var(--spacing-lg); font-family: var(--font-body)">
+<span data-if="open" style="display: none">
+<div role="group" aria-label="Student case" style="width: calc(var(--spacing) * 70); box-sizing: border-box; padding: var(--spacing-md); background: var(--bg-primary); border: 1px solid var(--border-secondary); border-radius: var(--radius-md); box-shadow: var(--shadow-lg)">
+<button type="button" class="item" data-aria-pressed="cases.0.on" data-click="cases.0.pick" data-style="background: {{cases.0.bg}}; width: 100%; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-md); padding: var(--spacing-md); border: 0; border-radius: var(--radius-sm); color: var(--text-secondary); text-align: left; cursor: pointer; font-family: var(--font-body); font-size: var(--text-sm); line-height: var(--text-sm--line-height); font-weight: var(--font-weight-semibold)"><span data-text="cases.0.label"></span><span data-if="cases.0.on" style="display: none"><span style="color: var(--fg-brand-primary)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; display: block; width: var(--spacing-2xl); height: var(--spacing-2xl)"><path d="M20 6 9 17l-5-5"></path></svg></span></span></button><button type="button" class="item" data-aria-pressed="cases.1.on" data-click="cases.1.pick" data-style="background: {{cases.1.bg}}; width: 100%; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-md); padding: var(--spacing-md); border: 0; border-radius: var(--radius-sm); color: var(--text-secondary); text-align: left; cursor: pointer; font-family: var(--font-body); font-size: var(--text-sm); line-height: var(--text-sm--line-height); font-weight: var(--font-weight-semibold)"><span data-text="cases.1.label"></span><span data-if="cases.1.on" style="display: none"><span style="color: var(--fg-brand-primary)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; display: block; width: var(--spacing-2xl); height: var(--spacing-2xl)"><path d="M20 6 9 17l-5-5"></path></svg></span></span></button><button type="button" class="item" data-aria-pressed="cases.2.on" data-click="cases.2.pick" data-style="background: {{cases.2.bg}}; width: 100%; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-md); padding: var(--spacing-md); border: 0; border-radius: var(--radius-sm); color: var(--text-secondary); text-align: left; cursor: pointer; font-family: var(--font-body); font-size: var(--text-sm); line-height: var(--text-sm--line-height); font-weight: var(--font-weight-semibold)"><span data-text="cases.2.label"></span><span data-if="cases.2.on" style="display: none"><span style="color: var(--fg-brand-primary)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; display: block; width: var(--spacing-2xl); height: var(--spacing-2xl)"><path d="M20 6 9 17l-5-5"></path></svg></span></span></button><button type="button" class="item" data-aria-pressed="cases.3.on" data-click="cases.3.pick" data-style="background: {{cases.3.bg}}; width: 100%; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-md); padding: var(--spacing-md); border: 0; border-radius: var(--radius-sm); color: var(--text-secondary); text-align: left; cursor: pointer; font-family: var(--font-body); font-size: var(--text-sm); line-height: var(--text-sm--line-height); font-weight: var(--font-weight-semibold)"><span data-text="cases.3.label"></span><span data-if="cases.3.on" style="display: none"><span style="color: var(--fg-brand-primary)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; display: block; width: var(--spacing-2xl); height: var(--spacing-2xl)"><path d="M20 6 9 17l-5-5"></path></svg></span></span></button>
+<div aria-hidden="true" style="height: 1px; margin: var(--spacing-md) 0; background: var(--border-secondary)"></div>
+<button type="button" class="item" data-click="restart" style="background: var(--bg-primary); width: 100%; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-md); padding: var(--spacing-md); border: 0; border-radius: var(--radius-sm); color: var(--text-secondary); text-align: left; cursor: pointer; font-family: var(--font-body); font-size: var(--text-sm); line-height: var(--text-sm--line-height); font-weight: var(--font-weight-semibold)"><span>Restart</span><span style="color: var(--fg-quaternary)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; display: block; width: var(--spacing-2xl); height: var(--spacing-2xl)"><path d="M21 10s-2.005-2.732-3.634-4.362a9 9 0 1 0 2.282 8.862M21 10V4m0 6h-6"></path></svg></span></button>
+</div>
+</span>
+<button type="button" class="fab" aria-label="Prototype controls" title="Prototype controls" data-aria-expanded="open" data-click="toggleOpen" style="width: var(--spacing-6xl); height: var(--spacing-6xl); box-sizing: border-box; padding: 0; border: 1px solid var(--border-primary); border-radius: var(--radius-full); background: var(--bg-primary); color: var(--fg-secondary); box-shadow: var(--shadow-lg); display: flex; align-items: center; justify-content: center; cursor: pointer">
+<span data-if="shut" style="display: none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; display: block; width: var(--spacing-3xl); height: var(--spacing-3xl)"><path d="M3 8h12m0 0a3 3 0 1 0 6 0 3 3 0 0 0-6 0Zm-6 8h12M9 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"></path></svg></span>
+<span data-if="open" style="display: none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; display: block; width: var(--spacing-3xl); height: var(--spacing-3xl)"><path d="M18 6 6 18M6 6l12 12"></path></svg></span>
+</button>
+</div>
+</div>
+<script src="assets/app.js"></script>
+<script>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = this.fresh('new'); }
+  fresh(kase) {
+    return { kase, screen: 'login', from: 'confirm', isLinked: kase === 'linked', switched: false, email: 'ananya.reddy@gmail.com', agreed: false, tried: false, sent: false, open: false };
+  }
+  go(screen, more) {
+    this.setState(Object.assign({ screen, agreed: false, tried: false, sent: false }, more || {}));
+  }
+  renderVals() {
+    const s = this.state, agreed = !!s.agreed;
+    const other = s.kase === 'other' && !s.switched;
+    const names = { login: 'Topin Login', before: 'Before You Start', nxt: 'NxtWave Login', confirm: 'Confirm Your Account', existing: 'Confirm Account: Already Logged In', linked: 'Account Linked', wrong: 'Wrong Account', elsewhere: 'Already Linked', home: 'Assessment Home' };
+    const labels = [['new', 'New Student'], ['linked', 'Already Linked'], ['browser', 'Already Logged In on Browser'], ['other', 'Linked to Another Email']];
+    const out = {
+      cases: labels.map(([id, label]) => ({
+        label, on: s.kase === id, pick: () => this.setState(this.fresh(id)),
+        bg: s.kase === id ? 'var(--bg-secondary)' : 'var(--bg-primary)'
+      })),
+      open: !!s.open, shut: !s.open, toggleOpen: () => this.setState({ open: !s.open }),
+      email: s.email, mobile: other ? '+91 9123456507' : '+91 9876543821',
+      askNumber: !s.sent, askCode: !!s.sent, sendCode: () => this.setState({ sent: true }),
+      agreed, notAgreed: !agreed, showError: s.tried && !agreed,
+      boxFill: agreed ? 'var(--bg-brand-solid)' : 'var(--bg-primary)',
+      boxBorder: agreed ? 'var(--bg-brand-solid)' : 'var(--border-primary)',
+      toggle: () => this.setState({ agreed: !agreed }),
+      askToTick: () => this.setState({ tried: true }),
+      restart: () => this.setState(this.fresh(s.kase)),
+      loginDone: () => this.go(s.isLinked ? 'home' : 'before'),
+      toNxt: () => this.go(s.kase === 'browser' && !s.switched ? 'existing' : 'nxt'),
+      nxtDone: () => this.go(other ? 'elsewhere' : 'confirm'),
+      notMine: () => this.go('wrong', { from: s.screen }),
+      back: () => this.go(s.from),
+      retry: () => this.go('nxt', { switched: true }),
+      link: () => this.go('linked', { isLinked: true }),
+      relogin: () => this.go('login'),
+      useLinked: () => this.go('login', { isLinked: true, email: 'karthik.rao@gmail.com' }),
+      finish: () => this.setState({ open: true })
+    };
+    Object.keys(names).forEach((k) => { out['is_' + k] = s.screen === k; });
+    return out;
+  }
+}
+new Component({}).start();
+</script>
+</body>
+</html>

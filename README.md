@@ -1,0 +1,30 @@
+# Assessment SSO Linking Flow
+
+Links a student's Topin login (email) to their NxtWave Learning Platform account (mobile number), once, so their assessment results reach the right profile.
+
+## Open the prototype
+
+Download the repo and open `index.html` in a browser. Nothing to install.
+
+Click the round icon at the bottom left to switch between student cases:
+
+| Case | What happens |
+|---|---|
+| New Student | Topin login, NxtWave login, confirm, linked, Topin login again, assessment |
+| Already Linked | Topin login, then straight to the assessment |
+| Already Logged In on Browser | NxtWave login is skipped, then confirm with a warning |
+| Linked to Another Email | NxtWave login, then log in with the linked email or switch account |
+
+## What is in here
+
+- `index.html`: the clickable prototype
+- `screens/`: each screen on its own, plus the user flow diagram
+- `screenshots/`: a picture of each screen (1440x900)
+- `assets/`: WaveKit Topin tokens, logo and the small script that runs the prototype
+
+## Notes
+
+- All names, emails and phone numbers are sample data.
+- The OTP steps are simplified; any click moves forward.
+- `06-assessment-home` is a stand-in for the live assessment page.
+- `[support contact]` in the confirmation email still needs the real contact.
