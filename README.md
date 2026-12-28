@@ -13,6 +13,7 @@ Click the round icon at the bottom left to switch between student cases:
 | New Student | Topin login, NxtWave login, confirm, linked, Topin login again, assessment |
 | Already Linked | Topin login, then straight to the assessment |
 | Already Logged In on Browser | NxtWave login is skipped, then confirm with a warning |
+| Has Two Mobile Numbers | Logs in with the second number, sees it on confirm, switches and logs in with the primary one |
 | Linked to Another Email | NxtWave login, then log in with the linked email or switch account |
 
 ## What is in here
