@@ -78,12 +78,11 @@ a{color:var(--text-brand-secondary)}a:hover{color:var(--text-brand-secondary_hov
 <h2 style="margin: 0; font-size: var(--text-xl); line-height: var(--text-xl--line-height); font-weight: var(--font-weight-semibold); color: var(--text-primary)">Connect NxtWave to Topin</h2>
 
 <div style="display: flex; flex-direction: column; gap: var(--spacing-sm)">
-<label for="before-topin-email" style="font-size: var(--text-sm); line-height: var(--text-sm--line-height); font-weight: var(--font-weight-medium); color: var(--text-secondary)">Your Topin Email</label>
+<label for="before-topin-email" style="font-size: var(--text-sm); line-height: var(--text-sm--line-height); font-weight: var(--font-weight-medium); color: var(--text-secondary)">Use This Email for All Assessments</label>
 <div style="display: flex; align-items: center; gap: var(--spacing-md); padding: calc(var(--spacing) * 2.5) calc(var(--spacing) * 3.5); background: var(--bg-primary); border: 1px solid var(--border-primary); border-radius: var(--radius-md); box-shadow: var(--shadow-xs)">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; width: var(--spacing-2xl); height: var(--spacing-2xl); color: var(--fg-quaternary)"><path d="m2 7 8.165 5.715c.661.463.992.695 1.351.784a2 2 0 0 0 .968 0c.36-.09.69-.32 1.351-.784L22 7M6.8 20h10.4c1.68 0 2.52 0 3.162-.327a3 3 0 0 0 1.311-1.311C22 17.72 22 16.88 22 15.2V8.8c0-1.68 0-2.52-.327-3.162a3 3 0 0 0-1.311-1.311C19.72 4 18.88 4 17.2 4H6.8c-1.68 0-2.52 0-3.162.327a3 3 0 0 0-1.311 1.311C2 6.28 2 7.12 2 8.8v6.4c0 1.68 0 2.52.327 3.162a3 3 0 0 0 1.311 1.311C4.28 20 5.12 20 6.8 20Z"></path></svg>
-<input id="before-topin-email" type="email" readonly="" value="ananya.reddy@gmail.com" aria-describedby="before-topin-email-hint" style="flex: 1; min-width: 0; padding: 0; border: 0; outline: none; background: transparent; font-family: var(--font-body); font-size: var(--text-md); line-height: var(--text-md--line-height); font-weight: var(--font-weight-normal); color: var(--text-primary)">
+<input id="before-topin-email" type="email" readonly="" value="ananya.reddy@gmail.com" style="flex: 1; min-width: 0; padding: 0; border: 0; outline: none; background: transparent; font-family: var(--font-body); font-size: var(--text-md); line-height: var(--text-md--line-height); font-weight: var(--font-weight-normal); color: var(--text-primary)">
 </div>
-<p id="before-topin-email-hint" style="margin: 0; font-size: var(--text-sm); line-height: var(--text-sm--line-height); font-weight: var(--font-weight-normal); color: var(--text-tertiary)">Use this email to log in for all future assessments.</p>
 </div>
 
 <div style="display: flex; flex-direction: column; gap: var(--spacing-sm)">
@@ -93,8 +92,7 @@ a{color:var(--text-brand-secondary)}a:hover{color:var(--text-brand-secondary_hov
 <span data-if="agreed" style="display: none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; left: calc(var(--spacing) * 0.75); top: calc(var(--spacing) * 1.25); width: calc(var(--spacing) * 3.5); height: calc(var(--spacing) * 3.5); color: var(--fg-white); pointer-events: none"><path d="M20 6 9 17l-5-5"></path></svg></span>
 </span>
 <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--spacing-xxs)">
-<span style="font-size: var(--text-md); line-height: var(--text-md--line-height); font-weight: var(--font-weight-medium); color: var(--text-secondary)">I'll log in with my own NxtWave account</span>
-<span style="font-size: var(--text-md); line-height: var(--text-md--line-height); font-weight: var(--font-weight-normal); color: var(--text-tertiary)">Linking is permanent.</span>
+<span style="font-size: var(--text-md); line-height: var(--text-md--line-height); font-weight: var(--font-weight-medium); color: var(--text-secondary)">I'll use my own NxtWave account</span>
 </span>
 </label>
 <span data-if="showError" style="display: none">
