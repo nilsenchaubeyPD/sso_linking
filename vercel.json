@@ -1,0 +1,4 @@
+{ "redirects": [
+  { "source": "/screens/11-user-flow", "destination": "/screens/12-user-flow.html", "permanent": false },
+  { "source": "/screens/11-user-flow.html", "destination": "/screens/12-user-flow.html", "permanent": false }
+] }
