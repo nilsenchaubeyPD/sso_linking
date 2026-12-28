@@ -11,6 +11,9 @@ body{margin:0}
 a{color:var(--text-brand-secondary)}a:hover{color:var(--text-brand-secondary_hover)}
 .pri:hover{background:var(--bg-brand-solid_hover) !important}.sec:hover{background:var(--bg-primary_hover) !important}
 .pri:focus-visible,.sec:focus-visible,.box:focus-visible{outline:none;box-shadow:0 0 0 2px var(--bg-primary),0 0 0 4px var(--focus-ring) !important}
+@keyframes spin{to{transform:rotate(360deg)}}.spin{animation:spin 1s linear infinite}
+@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.08);opacity:1}100%{transform:scale(1)}}.pop{animation:pop .4s ease-out}
+@media (prefers-reduced-motion:reduce){.spin{animation-duration:3s}.pop{animation:none}}
 .item:hover{background:var(--bg-primary_hover) !important}.item:focus-visible,.fab:focus-visible{outline:none;box-shadow:0 0 0 2px var(--bg-primary),0 0 0 4px var(--focus-ring) !important}
 </style>
 </head>
@@ -286,6 +289,31 @@ a{color:var(--text-brand-secondary)}a:hover{color:var(--text-brand-secondary_hov
 </main>
 </div>
 </span>
+<span data-if="is_linking" style="display: none">
+<div data-product="topin-tech" data-theme="light" style="min-height: 100vh; box-sizing: border-box; padding: 0 var(--spacing-xl) var(--spacing-3xl); background: var(--bg-primary); font-family: var(--font-body); display: flex; flex-direction: column; align-items: center; justify-content: flex-start">
+
+<header style="flex: none; width: 100%; box-sizing: border-box; padding: calc(var(--spacing) * 35) 0 var(--spacing-xl); display: flex; flex-direction: column; align-items: center; gap: var(--spacing-3xl)">
+<img src="assets/topin-logo.svg" alt="topin.tech" style="display: block; height: var(--spacing-4xl); width: auto">
+<ol aria-label="Linking steps" style="list-style: none; margin: 0; padding: 0; width: 100%; max-width: var(--width-xl); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--spacing-xl); font-size: var(--text-sm); line-height: var(--text-sm--line-height); font-weight: var(--font-weight-semibold)">
+<li style="display: flex; flex-direction: column; align-items: center; gap: var(--spacing-lg); text-align: center; color: var(--text-secondary)"><div style="position: relative; width: 100%; display: flex; justify-content: center"><span role="img" aria-label="Done" style="position: relative; z-index: 1; box-sizing: border-box; width: var(--spacing-3xl); height: var(--spacing-3xl); border-radius: var(--radius-full); display: flex; align-items: center; justify-content: center; background: var(--bg-brand-solid)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; width: var(--spacing-lg); height: var(--spacing-lg); color: var(--fg-white)"><path d="M20 6 9 17l-5-5"></path></svg></span><span aria-hidden="true" style="position: absolute; top: 50%; left: 50%; width: calc(100% + var(--spacing-xl)); transform: translateY(-50%); border-top: var(--spacing-xxs) solid var(--fg-brand-primary)"></span></div><span>Topin Login</span></li>
+<li style="display: flex; flex-direction: column; align-items: center; gap: var(--spacing-lg); text-align: center; color: var(--text-secondary)"><div style="position: relative; width: 100%; display: flex; justify-content: center"><span role="img" aria-label="Done" style="position: relative; z-index: 1; box-sizing: border-box; width: var(--spacing-3xl); height: var(--spacing-3xl); border-radius: var(--radius-full); display: flex; align-items: center; justify-content: center; background: var(--bg-brand-solid)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; width: var(--spacing-lg); height: var(--spacing-lg); color: var(--fg-white)"><path d="M20 6 9 17l-5-5"></path></svg></span><span aria-hidden="true" style="position: absolute; top: 50%; left: 50%; width: calc(100% + var(--spacing-xl)); transform: translateY(-50%); border-top: var(--spacing-xxs) solid var(--fg-brand-primary)"></span></div><span>NxtWave Login</span></li>
+<li aria-current="step" style="display: flex; flex-direction: column; align-items: center; gap: var(--spacing-lg); text-align: center; color: var(--text-brand-secondary)"><div style="position: relative; width: 100%; display: flex; justify-content: center"><span aria-hidden="true" style="position: relative; z-index: 1; box-sizing: border-box; width: var(--spacing-3xl); height: var(--spacing-3xl); border-radius: var(--radius-full); display: flex; align-items: center; justify-content: center; background: var(--bg-brand-solid); box-shadow: 0 0 0 var(--spacing-xxs) var(--bg-primary), 0 0 0 var(--spacing-xs) var(--focus-ring)"><span style="width: var(--spacing-md); height: var(--spacing-md); border-radius: var(--radius-full); background: var(--fg-white)"></span></span></div><span>Confirm Account</span></li>
+</ol>
+</header>
+
+<main style="width: 100%; max-width: var(--width-3xl); box-sizing: border-box; padding: var(--spacing-7xl); background: var(--bg-tertiary); border-radius: var(--radius-2xl); display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: center; gap: var(--spacing-7xl)">
+
+<section aria-label="Linking your account" aria-busy="true" style="flex: 0 1 var(--width-md); min-width: 0; min-height: calc(var(--spacing) * 115); box-sizing: border-box; padding: var(--spacing-4xl); background: var(--bg-primary); border: 1px solid var(--border-secondary); border-radius: var(--radius-xl); box-shadow: var(--shadow-sm); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--spacing-3xl); text-align: center">
+<svg class="spin" viewBox="0 0 56 56" fill="none" aria-hidden="true" style="flex: none; width: calc(var(--spacing) * 14); height: calc(var(--spacing) * 14)"><circle cx="28" cy="28" r="25" stroke="var(--bg-tertiary)" stroke-width="6"></circle><path d="M28 3a25 25 0 0 1 25 25" stroke="var(--fg-brand-primary)" stroke-width="6" stroke-linecap="round"></path></svg>
+<div role="status" style="display: flex; flex-direction: column; gap: var(--spacing-md)">
+<h1 style="margin: 0; font-family: var(--font-display); font-size: var(--text-display-xs); line-height: var(--text-display-xs--line-height); font-weight: var(--font-weight-semibold); color: var(--text-primary)">Linking Your Account</h1>
+<p style="margin: 0; font-size: var(--text-md); line-height: var(--text-md--line-height); font-weight: var(--font-weight-normal); color: var(--text-tertiary)">This takes a few seconds. Please don't close this page.</p>
+</div>
+</section>
+
+</main>
+</div>
+</span>
 <span data-if="is_linked" style="display: none">
 <div data-product="topin-tech" data-theme="light" style="min-height: 100vh; box-sizing: border-box; padding: 0 var(--spacing-xl) var(--spacing-3xl); background: var(--bg-primary); font-family: var(--font-body); display: flex; flex-direction: column; align-items: center; justify-content: flex-start">
 
@@ -298,51 +326,22 @@ a{color:var(--text-brand-secondary)}a:hover{color:var(--text-brand-secondary_hov
 </ol>
 </header>
 
-<main style="width: 100%; max-width: var(--width-3xl); box-sizing: border-box; padding: var(--spacing-7xl); background: var(--bg-tertiary); border-radius: var(--radius-2xl); display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--spacing-7xl)">
+<main style="width: 100%; max-width: var(--width-3xl); box-sizing: border-box; padding: var(--spacing-7xl); background: var(--bg-tertiary); border-radius: var(--radius-2xl); display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: center; gap: var(--spacing-7xl)">
 
-<section style="flex: 1 1 var(--width-sm); min-width: 0; display: flex; flex-direction: column; gap: var(--spacing-4xl)">
-<div style="display: flex; flex-direction: column; gap: var(--spacing-lg)">
-<span aria-hidden="true" style="width: var(--spacing-6xl); height: var(--spacing-6xl); margin-bottom: var(--spacing-md); border-radius: var(--radius-full); background: var(--bg-success-secondary); color: var(--fg-success-primary); display: flex; align-items: center; justify-content: center"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: block; width: var(--spacing-3xl); height: var(--spacing-3xl)"><path d="m7.5 12 3 3 6-6m5.5 3c0 5.523-4.477 10-10 10S2 17.523 2 12 6.477 2 12 2s10 4.477 10 10Z"></path></svg></span>
-<h1 style="margin: 0; font-family: var(--font-display); font-size: var(--text-display-md); line-height: var(--text-display-md--line-height); font-weight: var(--font-weight-semibold); letter-spacing: -0.02em; color: var(--text-primary)">Account Linked Successfully</h1>
-<p style="margin: 0; font-size: var(--text-lg); line-height: var(--text-lg--line-height); font-weight: var(--font-weight-normal); color: var(--text-tertiary)">Your assessment results will now sync to your NxtWave Learning Platform profile.</p>
+<section aria-label="Account linked" style="flex: 0 1 var(--width-md); min-width: 0; min-height: calc(var(--spacing) * 115); box-sizing: border-box; padding: var(--spacing-4xl); background: var(--bg-primary); border: 1px solid var(--border-secondary); border-radius: var(--radius-xl); box-shadow: var(--shadow-sm); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--spacing-3xl); text-align: center">
+<div style="display: flex; flex-direction: column; align-items: center; gap: var(--spacing-md)">
+<span class="pop" aria-hidden="true" style="width: var(--spacing-6xl); height: var(--spacing-6xl); margin-bottom: var(--spacing-md); border-radius: var(--radius-full); background: var(--bg-success-solid); color: var(--fg-white); display: flex; align-items: center; justify-content: center"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display: block; width: var(--spacing-3xl); height: var(--spacing-3xl)"><path d="M20 6 9 17l-5-5"></path></svg></span>
+<h1 style="margin: 0; font-family: var(--font-display); font-size: var(--text-display-xs); line-height: var(--text-display-xs--line-height); font-weight: var(--font-weight-semibold); color: var(--text-primary)">Account Linked Successfully</h1>
+<p role="status" style="margin: 0; font-size: var(--text-md); line-height: var(--text-md--line-height); font-weight: var(--font-weight-normal); color: var(--text-tertiary)">Your assessment results will now sync to your NxtWave account.</p>
 </div>
-<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--spacing-xl)">
-<li style="display: flex; align-items: flex-start; gap: var(--spacing-xl)">
-<span style="flex: none; padding-top: var(--spacing-xxs)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; width: var(--spacing-3xl); height: var(--spacing-3xl); color: var(--fg-brand-primary); display: block"><path d="M20 6 9 17l-5-5"></path></svg></span>
-<span style="flex: 1; min-width: 0; font-size: var(--text-lg); line-height: var(--text-lg--line-height); font-weight: var(--font-weight-medium); color: var(--text-secondary)">Your upcoming assessments are ready to take</span>
-</li>
-<li style="display: flex; align-items: flex-start; gap: var(--spacing-xl)">
-<span style="flex: none; padding-top: var(--spacing-xxs)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; width: var(--spacing-3xl); height: var(--spacing-3xl); color: var(--fg-brand-primary); display: block"><path d="M20 6 9 17l-5-5"></path></svg></span>
-<span style="flex: 1; min-width: 0; font-size: var(--text-lg); line-height: var(--text-lg--line-height); font-weight: var(--font-weight-medium); color: var(--text-secondary)">Past reports may take a few moments to appear</span>
-</li>
-<li style="display: flex; align-items: flex-start; gap: var(--spacing-xl)">
-<span style="flex: none; padding-top: var(--spacing-xxs)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; width: var(--spacing-3xl); height: var(--spacing-3xl); color: var(--fg-brand-primary); display: block"><path d="M20 6 9 17l-5-5"></path></svg></span>
-<span style="flex: 1; min-width: 0; font-size: var(--text-lg); line-height: var(--text-lg--line-height); font-weight: var(--font-weight-medium); color: var(--text-secondary)">You don't need to link again</span>
-</li>
-</ul>
-</section>
-
-<section aria-label="Linked account" style="flex: 1 1 var(--width-xs); max-width: var(--width-md); min-width: 0; box-sizing: border-box; padding: var(--spacing-4xl); background: var(--bg-primary); border: 1px solid var(--border-secondary); border-radius: var(--radius-xl); box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: var(--spacing-3xl)">
-<div role="group" aria-labelledby="linked-nxtwave-account" style="display: flex; flex-direction: column; gap: var(--spacing-sm)">
-<div id="linked-nxtwave-account" style="font-size: var(--text-sm); line-height: var(--text-sm--line-height); font-weight: var(--font-weight-medium); color: var(--text-secondary)">Your NxtWave Account</div>
-<div style="border: 1px solid var(--border-primary); border-radius: var(--radius-md); box-shadow: var(--shadow-xs)">
-<div style="display: flex; align-items: center; gap: var(--spacing-lg); padding: var(--spacing-xl)">
-<span aria-hidden="true" style="flex: none; width: var(--spacing-6xl); height: var(--spacing-6xl); box-sizing: border-box; border: 1px solid var(--border-secondary); border-radius: var(--radius-full); background: var(--bg-tertiary); display: flex; align-items: center; justify-content: center; font-size: var(--text-lg); line-height: var(--text-lg--line-height); font-weight: var(--font-weight-semibold); color: var(--text-quaternary)" data-text="accInitial"></span>
-<div style="min-width: 0"><h2 style="margin: 0; font-size: var(--text-md); line-height: var(--text-md--line-height); font-weight: var(--font-weight-semibold); color: var(--text-primary)" data-text="accName"></h2><div style="font-size: var(--text-md); line-height: var(--text-md--line-height); font-weight: var(--font-weight-normal); color: var(--text-tertiary)"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%)">Mobile number </span><span data-text="accMobile"></span></div></div>
-</div>
-</div>
-</div>
-<div style="display: flex; flex-direction: column; gap: var(--spacing-sm)">
-<div style="font-size: var(--text-sm); line-height: var(--text-sm--line-height); font-weight: var(--font-weight-medium); color: var(--text-secondary)">Topin Email</div>
-<div style="display: flex; align-items: center; gap: var(--spacing-md); padding: calc(var(--spacing) * 2.5) calc(var(--spacing) * 3.5); background: var(--bg-tertiary); border-radius: var(--radius-md)">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; width: var(--spacing-2xl); height: var(--spacing-2xl); color: var(--fg-quaternary)"><path d="m2 7 8.165 5.715c.661.463.992.695 1.351.784a2 2 0 0 0 .968 0c.36-.09.69-.32 1.351-.784L22 7M6.8 20h10.4c1.68 0 2.52 0 3.162-.327a3 3 0 0 0 1.311-1.311C22 17.72 22 16.88 22 15.2V8.8c0-1.68 0-2.52-.327-3.162a3 3 0 0 0-1.311-1.311C19.72 4 18.88 4 17.2 4H6.8c-1.68 0-2.52 0-3.162.327a3 3 0 0 0-1.311 1.311C2 6.28 2 7.12 2 8.8v6.4c0 1.68 0 2.52.327 3.162a3 3 0 0 0 1.311 1.311C4.28 20 5.12 20 6.8 20Z"></path></svg>
-<span style="flex: 1; min-width: 0; overflow-wrap: anywhere; font-size: var(--text-md); line-height: var(--text-md--line-height); font-weight: var(--font-weight-medium); color: var(--text-primary)">ananya.reddy@gmail.com</span>
-</div>
-<p style="margin: 0; font-size: var(--text-sm); line-height: var(--text-sm--line-height); font-weight: var(--font-weight-normal); color: var(--text-tertiary)">Use this email for all assessments.</p>
-</div>
-<div style="display: flex; flex-direction: column; gap: var(--spacing-lg)">
+<dl style="width: 100%; box-sizing: border-box; margin: 0; border: 1px solid var(--border-secondary); border-radius: var(--radius-md); text-align: left">
+<div style="display: flex; justify-content: space-between; gap: var(--spacing-xl); padding: var(--spacing-lg) var(--spacing-xl)"><dt style="font-size: var(--text-sm); line-height: var(--text-sm--line-height); font-weight: var(--font-weight-normal); color: var(--text-tertiary)">NxtWave Account</dt><dd style="margin: 0; min-width: 0; overflow-wrap: anywhere; text-align: right; font-size: var(--text-sm); line-height: var(--text-sm--line-height); font-weight: var(--font-weight-semibold); color: var(--text-primary)"><span data-text="accName"></span></dd></div>
+<div style="display: flex; justify-content: space-between; gap: var(--spacing-xl); padding: var(--spacing-lg) var(--spacing-xl); border-top: 1px solid var(--border-secondary)"><dt style="font-size: var(--text-sm); line-height: var(--text-sm--line-height); font-weight: var(--font-weight-normal); color: var(--text-tertiary)">Mobile Number</dt><dd style="margin: 0; min-width: 0; overflow-wrap: anywhere; text-align: right; font-size: var(--text-sm); line-height: var(--text-sm--line-height); font-weight: var(--font-weight-semibold); color: var(--text-primary)"><span data-text="accMobile"></span></dd></div>
+<div style="display: flex; justify-content: space-between; gap: var(--spacing-xl); padding: var(--spacing-lg) var(--spacing-xl); border-top: 1px solid var(--border-secondary)"><dt style="font-size: var(--text-sm); line-height: var(--text-sm--line-height); font-weight: var(--font-weight-normal); color: var(--text-tertiary)">Topin Email</dt><dd style="margin: 0; min-width: 0; overflow-wrap: anywhere; text-align: right; font-size: var(--text-sm); line-height: var(--text-sm--line-height); font-weight: var(--font-weight-semibold); color: var(--text-primary)"><span>ananya.reddy@gmail.com</span></dd></div>
+</dl>
+<div style="width: 100%; display: flex; flex-direction: column; gap: var(--spacing-lg)">
 <button type="button" class="pri" data-click="relogin" style="display: flex; align-items: center; justify-content: center; width: 100%; box-sizing: border-box; padding: var(--spacing-lg) calc(var(--spacing) * 4.5); border-radius: var(--radius-md); font-family: var(--font-body); font-size: var(--text-md); line-height: var(--text-md--line-height); font-weight: var(--font-weight-semibold); text-decoration: none; cursor: pointer; border: 1px solid transparent; background: var(--bg-brand-solid); color: var(--text-primary_on-brand); box-shadow: var(--shadow-xs-skeuomorphic)">Log In to Topin</button>
-<p style="margin: 0; font-size: var(--text-sm); line-height: var(--text-sm--line-height); font-weight: var(--font-weight-normal); color: var(--text-tertiary)">For security, you've been logged out on all devices.</p>
+<p style="margin: 0; font-size: var(--text-sm); line-height: var(--text-sm--line-height); font-weight: var(--font-weight-normal); color: var(--text-tertiary)">You've been logged out. Use your Topin email for all assessments.</p>
 </div>
 </section>
 
@@ -501,7 +500,7 @@ class Component extends DCLogic {
     const s = this.state, agreed = !!s.agreed;
     const other = s.kase === 'other' && !s.switched;
     const mobile = other ? '+91 9123456507' : s.kase === 'two' && !s.switched ? '+91 8897654321' : '+91 9876543821';
-    const names = { login: 'Topin Login', before: 'Before You Start', nxt: 'NxtWave Login', confirm: 'Confirm Your Account', existing: 'Confirm Account: Already Logged In', linked: 'Account Linked', wrong: 'Wrong Account', elsewhere: 'Already Linked', home: 'Assessment Home' };
+    const names = { login: 'Topin Login', before: 'Before You Start', nxt: 'NxtWave Login', confirm: 'Confirm Your Account', existing: 'Confirm Account: Already Logged In', linking: 'Linking Account', linked: 'Account Linked', wrong: 'Wrong Account', elsewhere: 'Already Linked', home: 'Assessment Home' };
     const labels = [['new', 'New Student'], ['linked', 'Already Linked'], ['browser', 'Already Logged In on Browser'], ['two', 'Has Two Mobile Numbers'], ['other', 'Linked to Another Email']];
     const out = {
       cases: labels.map(([id, label]) => ({
@@ -509,7 +508,7 @@ class Component extends DCLogic {
         bg: s.kase === id ? 'var(--bg-secondary)' : 'var(--bg-primary)'
       })),
       open: !!s.open, shut: !s.open, toggleOpen: () => this.setState({ open: !s.open }),
-      email: s.email, mobile, accMobile: s.guest ? '+91 7012345314' : mobile, accName: s.guest ? 'Rahul Kumar' : 'Ananya Reddy', accInitial: s.guest ? 'R' : 'A',
+      email: s.email, mobile, accMobile: s.guest ? '+91 7012345314' : mobile, accName: s.guest ? 'Rahul Kumar' : 'Ananya Reddy',
       askNumber: !s.sent, askCode: !!s.sent, sendCode: () => this.setState({ sent: true }),
       agreed, notAgreed: !agreed,
       boxFill: agreed ? 'var(--bg-brand-solid)' : 'var(--bg-primary)',
@@ -522,7 +521,11 @@ class Component extends DCLogic {
       notMine: () => this.go('wrong', { from: s.screen }),
       back: () => this.go(s.from),
       retry: () => this.go('nxt', { switched: true }),
-      link: () => this.go('linked', { isLinked: true, guest: s.screen === 'existing' }),
+      link: () => {
+        this.go('linking', { guest: s.screen === 'existing' });
+        clearTimeout(this.timer);
+        this.timer = setTimeout(() => { if (this.state.screen === 'linking') this.go('linked', { isLinked: true }); }, 2000);
+      },
       relogin: () => this.go('login'),
       useLinked: () => this.go('login', { isLinked: true, email: 'karthik.rao@gmail.com' }),
       finish: () => this.setState({ open: true })

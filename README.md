@@ -27,5 +27,5 @@ Click the round icon at the bottom left to switch between student cases:
 
 - All names, emails and phone numbers are sample data.
 - The OTP steps are simplified; any click moves forward.
-- `06-assessment-home` is a stand-in for the live assessment page.
+- `07-assessment-home` is a stand-in for the live assessment page.
 - `[support contact]` in the confirmation email still needs the real contact.
