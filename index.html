@@ -95,9 +95,6 @@ a{color:var(--text-brand-secondary)}a:hover{color:var(--text-brand-secondary_hov
 <span style="font-size: var(--text-md); line-height: var(--text-md--line-height); font-weight: var(--font-weight-medium); color: var(--text-secondary)">I'll use my own NxtWave account</span>
 </span>
 </label>
-<span data-if="showError" style="display: none">
-<p role="alert" style="margin: 0; display: flex; align-items: center; gap: var(--spacing-sm); font-size: var(--text-sm); line-height: var(--text-sm--line-height); font-weight: var(--font-weight-normal); color: var(--text-error-primary)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; width: var(--spacing-xl); height: var(--spacing-xl); color: currentColor"><path d="M12 16v-4m0-4h.01M22 12c0 5.523-4.477 10-10 10S2 17.523 2 12 6.477 2 12 2s10 4.477 10 10Z"></path></svg>Tick the box to continue.</p>
-</span>
 </div>
 
 <div style="display: flex; flex-direction: column; gap: var(--spacing-lg)">
@@ -105,7 +102,7 @@ a{color:var(--text-brand-secondary)}a:hover{color:var(--text-brand-secondary_hov
 <button type="button" class="pri" data-click="toNxt" style="display: flex; align-items: center; justify-content: center; width: 100%; box-sizing: border-box; padding: var(--spacing-lg) calc(var(--spacing) * 4.5); border-radius: var(--radius-md); font-family: var(--font-body); font-size: var(--text-md); line-height: var(--text-md--line-height); font-weight: var(--font-weight-semibold); text-decoration: none; cursor: pointer; border: 1px solid transparent; background: var(--bg-brand-solid); color: var(--text-primary_on-brand); box-shadow: var(--shadow-xs-skeuomorphic)">Continue to NxtWave Login</button>
 </span>
 <span data-if="notAgreed" style="display: none">
-<button class="pri" type="button" data-click="askToTick" style="display: flex; align-items: center; justify-content: center; width: 100%; box-sizing: border-box; padding: var(--spacing-lg) calc(var(--spacing) * 4.5); border-radius: var(--radius-md); font-family: var(--font-body); font-size: var(--text-md); line-height: var(--text-md--line-height); font-weight: var(--font-weight-semibold); text-decoration: none; cursor: pointer; border: 1px solid transparent; background: var(--bg-brand-solid); color: var(--text-primary_on-brand); box-shadow: var(--shadow-xs-skeuomorphic)">Continue to NxtWave Login</button>
+<button type="button" disabled style="display: flex; align-items: center; justify-content: center; width: 100%; box-sizing: border-box; padding: var(--spacing-lg) calc(var(--spacing) * 4.5); border-radius: var(--radius-md); font-family: var(--font-body); font-size: var(--text-md); line-height: var(--text-md--line-height); font-weight: var(--font-weight-semibold); text-decoration: none; cursor: not-allowed; opacity: 0.5; border: 1px solid transparent; background: var(--bg-brand-solid); color: var(--text-primary_on-brand); box-shadow: var(--shadow-xs-skeuomorphic)">Continue to NxtWave Login</button>
 </span>
 <button type="button" class="sec" data-click="restart" style="display: flex; align-items: center; justify-content: center; width: 100%; box-sizing: border-box; padding: var(--spacing-lg) calc(var(--spacing) * 4.5); border-radius: var(--radius-md); font-family: var(--font-body); font-size: var(--text-md); line-height: var(--text-md--line-height); font-weight: var(--font-weight-semibold); text-decoration: none; cursor: pointer; border: 1px solid var(--border-primary); background: var(--bg-primary); color: var(--text-secondary); box-shadow: var(--shadow-xs)">Log Out and Change Email</button>
 </div>
@@ -194,16 +191,13 @@ a{color:var(--text-brand-secondary)}a:hover{color:var(--text-brand-secondary_hov
 <span style="font-size: var(--text-md); line-height: var(--text-md--line-height); font-weight: var(--font-weight-medium); color: var(--text-secondary)">This is my own account</span>
 </span>
 </label>
-<span data-if="showError" style="display: none">
-<p role="alert" style="margin: 0; display: flex; align-items: center; gap: var(--spacing-sm); font-size: var(--text-sm); line-height: var(--text-sm--line-height); font-weight: var(--font-weight-normal); color: var(--text-error-primary)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; width: var(--spacing-xl); height: var(--spacing-xl); color: currentColor"><path d="M12 16v-4m0-4h.01M22 12c0 5.523-4.477 10-10 10S2 17.523 2 12 6.477 2 12 2s10 4.477 10 10Z"></path></svg>Tick the box to continue.</p>
-</span>
 </div>
 <div style="display: flex; flex-direction: column; gap: var(--spacing-lg)">
 <span data-if="agreed" style="display: none">
 <button type="button" class="pri" data-click="link" style="display: flex; align-items: center; justify-content: center; width: 100%; box-sizing: border-box; padding: var(--spacing-lg) calc(var(--spacing) * 4.5); border-radius: var(--radius-md); font-family: var(--font-body); font-size: var(--text-md); line-height: var(--text-md--line-height); font-weight: var(--font-weight-semibold); text-decoration: none; cursor: pointer; border: 1px solid transparent; background: var(--bg-brand-solid); color: var(--text-primary_on-brand); box-shadow: var(--shadow-xs-skeuomorphic)">Link My Account</button>
 </span>
 <span data-if="notAgreed" style="display: none">
-<button class="pri" type="button" data-click="askToTick" style="display: flex; align-items: center; justify-content: center; width: 100%; box-sizing: border-box; padding: var(--spacing-lg) calc(var(--spacing) * 4.5); border-radius: var(--radius-md); font-family: var(--font-body); font-size: var(--text-md); line-height: var(--text-md--line-height); font-weight: var(--font-weight-semibold); text-decoration: none; cursor: pointer; border: 1px solid transparent; background: var(--bg-brand-solid); color: var(--text-primary_on-brand); box-shadow: var(--shadow-xs-skeuomorphic)">Link My Account</button>
+<button type="button" disabled style="display: flex; align-items: center; justify-content: center; width: 100%; box-sizing: border-box; padding: var(--spacing-lg) calc(var(--spacing) * 4.5); border-radius: var(--radius-md); font-family: var(--font-body); font-size: var(--text-md); line-height: var(--text-md--line-height); font-weight: var(--font-weight-semibold); text-decoration: none; cursor: not-allowed; opacity: 0.5; border: 1px solid transparent; background: var(--bg-brand-solid); color: var(--text-primary_on-brand); box-shadow: var(--shadow-xs-skeuomorphic)">Link My Account</button>
 </span>
 <button type="button" class="sec" data-click="notMine" style="display: flex; align-items: center; justify-content: center; width: 100%; box-sizing: border-box; padding: var(--spacing-lg) calc(var(--spacing) * 4.5); border-radius: var(--radius-md); font-family: var(--font-body); font-size: var(--text-md); line-height: var(--text-md--line-height); font-weight: var(--font-weight-semibold); text-decoration: none; cursor: pointer; border: 1px solid var(--border-primary); background: var(--bg-primary); color: var(--text-secondary); box-shadow: var(--shadow-xs)">This Isn't My Account</button>
 </div>
@@ -269,16 +263,13 @@ a{color:var(--text-brand-secondary)}a:hover{color:var(--text-brand-secondary_hov
 <span style="font-size: var(--text-md); line-height: var(--text-md--line-height); font-weight: var(--font-weight-medium); color: var(--text-secondary)">This is my own account</span>
 </span>
 </label>
-<span data-if="showError" style="display: none">
-<p role="alert" style="margin: 0; display: flex; align-items: center; gap: var(--spacing-sm); font-size: var(--text-sm); line-height: var(--text-sm--line-height); font-weight: var(--font-weight-normal); color: var(--text-error-primary)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; width: var(--spacing-xl); height: var(--spacing-xl); color: currentColor"><path d="M12 16v-4m0-4h.01M22 12c0 5.523-4.477 10-10 10S2 17.523 2 12 6.477 2 12 2s10 4.477 10 10Z"></path></svg>Tick the box to continue.</p>
-</span>
 </div>
 <div style="display: flex; flex-direction: column; gap: var(--spacing-lg)">
 <span data-if="agreed" style="display: none">
 <button type="button" class="pri" data-click="link" style="display: flex; align-items: center; justify-content: center; width: 100%; box-sizing: border-box; padding: var(--spacing-lg) calc(var(--spacing) * 4.5); border-radius: var(--radius-md); font-family: var(--font-body); font-size: var(--text-md); line-height: var(--text-md--line-height); font-weight: var(--font-weight-semibold); text-decoration: none; cursor: pointer; border: 1px solid transparent; background: var(--bg-brand-solid); color: var(--text-primary_on-brand); box-shadow: var(--shadow-xs-skeuomorphic)">Yes, Link This Account</button>
 </span>
 <span data-if="notAgreed" style="display: none">
-<button class="pri" type="button" data-click="askToTick" style="display: flex; align-items: center; justify-content: center; width: 100%; box-sizing: border-box; padding: var(--spacing-lg) calc(var(--spacing) * 4.5); border-radius: var(--radius-md); font-family: var(--font-body); font-size: var(--text-md); line-height: var(--text-md--line-height); font-weight: var(--font-weight-semibold); text-decoration: none; cursor: pointer; border: 1px solid transparent; background: var(--bg-brand-solid); color: var(--text-primary_on-brand); box-shadow: var(--shadow-xs-skeuomorphic)">Yes, Link This Account</button>
+<button type="button" disabled style="display: flex; align-items: center; justify-content: center; width: 100%; box-sizing: border-box; padding: var(--spacing-lg) calc(var(--spacing) * 4.5); border-radius: var(--radius-md); font-family: var(--font-body); font-size: var(--text-md); line-height: var(--text-md--line-height); font-weight: var(--font-weight-semibold); text-decoration: none; cursor: not-allowed; opacity: 0.5; border: 1px solid transparent; background: var(--bg-brand-solid); color: var(--text-primary_on-brand); box-shadow: var(--shadow-xs-skeuomorphic)">Yes, Link This Account</button>
 </span>
 <button type="button" class="sec" data-click="notMine" style="display: flex; align-items: center; justify-content: center; width: 100%; box-sizing: border-box; padding: var(--spacing-lg) calc(var(--spacing) * 4.5); border-radius: var(--radius-md); font-family: var(--font-body); font-size: var(--text-md); line-height: var(--text-md--line-height); font-weight: var(--font-weight-semibold); text-decoration: none; cursor: pointer; border: 1px solid var(--border-primary); background: var(--bg-primary); color: var(--text-secondary); box-shadow: var(--shadow-xs)">Not Me, Switch Account</button>
 </div>
@@ -494,10 +485,10 @@ a{color:var(--text-brand-secondary)}a:hover{color:var(--text-brand-secondary_hov
 class Component extends DCLogic {
   constructor(props) { super(props); this.state = this.fresh('new'); }
   fresh(kase) {
-    return { kase, screen: 'login', from: 'confirm', isLinked: kase === 'linked', switched: false, email: 'ananya.reddy@gmail.com', agreed: false, tried: false, sent: false, open: false };
+    return { kase, screen: 'login', from: 'confirm', isLinked: kase === 'linked', switched: false, email: 'ananya.reddy@gmail.com', agreed: false, sent: false, open: false };
   }
   go(screen, more) {
-    this.setState(Object.assign({ screen, agreed: false, tried: false, sent: false }, more || {}));
+    this.setState(Object.assign({ screen, agreed: false, sent: false }, more || {}));
   }
   renderVals() {
     const s = this.state, agreed = !!s.agreed;
@@ -512,11 +503,10 @@ class Component extends DCLogic {
       open: !!s.open, shut: !s.open, toggleOpen: () => this.setState({ open: !s.open }),
       email: s.email, mobile: other ? '+91 9123456507' : '+91 9876543821',
       askNumber: !s.sent, askCode: !!s.sent, sendCode: () => this.setState({ sent: true }),
-      agreed, notAgreed: !agreed, showError: s.tried && !agreed,
+      agreed, notAgreed: !agreed,
       boxFill: agreed ? 'var(--bg-brand-solid)' : 'var(--bg-primary)',
       boxBorder: agreed ? 'var(--bg-brand-solid)' : 'var(--border-primary)',
       toggle: () => this.setState({ agreed: !agreed }),
-      askToTick: () => this.setState({ tried: true }),
       restart: () => this.setState(this.fresh(s.kase)),
       loginDone: () => this.go(s.isLinked ? 'home' : 'before'),
       toNxt: () => this.go(s.kase === 'browser' && !s.switched ? 'existing' : 'nxt'),
