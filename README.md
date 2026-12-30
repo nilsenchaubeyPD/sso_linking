@@ -6,6 +6,8 @@ Links a student's Topin login (email) to their NxtWave Learning Platform account
 
 Download the repo and open `index.html` in a browser. Nothing to install.
 
+It adapts to phones: open the same page on a phone to see the mobile version.
+
 Click the round icon at the bottom left to switch between student cases:
 
 | Case | What happens |
@@ -20,7 +22,7 @@ Click the round icon at the bottom left to switch between student cases:
 
 - `index.html`: the clickable prototype
 - `screens/`: each screen on its own, plus the user flow diagram
-- `screenshots/`: a picture of each screen (1440x900)
+- `screenshots/`: a picture of each screen (1440x900), with phone versions (360 wide) in `screenshots/mobile/`
 - `assets/`: WaveKit Topin tokens, logo and the small script that runs the prototype
 
 ## Notes

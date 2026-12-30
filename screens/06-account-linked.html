@@ -15,42 +15,18 @@ a{color:var(--text-brand-secondary)}a:hover{color:var(--text-brand-secondary_hov
 @keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.08);opacity:1}100%{transform:scale(1)}}.pop{animation:pop .4s ease-out}
 @media (prefers-reduced-motion:reduce){.spin{animation-duration:3s}.pop{animation:none}}
 
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.mob{display:none}
 @media (min-width: 1024px) and (max-width: 1279px){.scr>main{flex-wrap:nowrap !important;gap:var(--spacing-5xl) !important;padding:var(--spacing-5xl) !important}.scr>main>section{flex:1 1 0 !important;min-width:0 !important}}
 @media (max-width: 1023px){
-.scr{padding:0 var(--spacing-xl) var(--spacing-3xl) !important}
-.scr>header{height:calc(var(--spacing) * 14) !important;padding:0 var(--spacing-xl) !important}
-.scr>header>a,.scr>header>button{min-height:calc(var(--spacing) * 11);margin-right:calc(var(--spacing-lg) * -1)}
-.scr>header+div{padding:calc(var(--spacing) * 20) 0 var(--spacing-3xl) !important}
-.scr>header+div:empty{padding:0 !important;height:calc(var(--spacing) * 20) !important}
-.scr>header+div>ol{gap:var(--spacing-md) !important}
-.scr>header+div>ol>li{gap:var(--spacing-md) !important}
-.scr>header+div>ol>li>div>span[aria-hidden]:nth-child(2){width:calc(100% + var(--spacing-md)) !important}
-.scr>main{flex-direction:column !important;flex-wrap:nowrap !important;gap:var(--spacing-3xl) !important;padding:0 !important;max-width:var(--width-sm) !important;background:none !important;border-radius:0 !important}
-.scr>main>section{flex:none !important;width:100% !important;max-width:none !important}
-.scr>main>section:first-of-type{gap:var(--spacing-xl) !important}
-.scr>main>section:first-of-type>div:first-child{gap:var(--spacing-md) !important}
-.scr h1{font-size:var(--text-display-xs) !important;line-height:var(--text-display-xs--line-height) !important;letter-spacing:normal !important}
-.scr h1+p{font-size:var(--text-md) !important;line-height:var(--text-md--line-height) !important}
-.scr main ul{gap:var(--spacing-md) !important}
-.scr main ul>li{gap:var(--spacing-md) !important}
-.scr main ul>li>span:last-child{font-size:var(--text-sm) !important;line-height:var(--text-sm--line-height) !important}
-.scr main ul>li>span:first-child{padding-top:0 !important}
-.scr main ul>li svg{width:var(--spacing-2xl) !important;height:var(--spacing-2xl) !important}
-.scr>main>section:last-of-type{padding:0 !important;border:0 !important;border-radius:0 !important;box-shadow:none !important;gap:var(--spacing-2xl) !important}
-.scr main label{min-height:calc(var(--spacing) * 11);align-items:center !important}
-.scr main section:last-of-type a.pri,.scr main section:last-of-type a.sec{min-height:calc(var(--spacing) * 12);box-sizing:border-box}
-.scr>header>a,.scr>header>button{box-sizing:border-box;padding-top:0 !important;padding-bottom:0 !important}
-.scr main dl{gap:var(--spacing-lg) !important}
-.scr main dl>div{flex-direction:column !important;flex-wrap:nowrap !important;gap:var(--spacing-xxs) !important}
-.scr main dl>div>dt{width:auto !important;font-size:var(--text-sm) !important;line-height:var(--text-sm--line-height) !important}
-.scr main dl>div>dd{flex:none !important}
-.mail article{padding:var(--spacing-xl) !important}
-.mail>dl{padding:var(--spacing-xl) !important;column-gap:var(--spacing-xl) !important}
-.mail table,.mail tbody,.mail tr,.mail th,.mail td{display:block;box-sizing:border-box;width:100% !important}
-.mail th{border-bottom:0 !important;padding-bottom:0 !important}
-.mail td{padding-top:var(--spacing-xxs) !important}
-.pscr{padding:0 var(--spacing-xl) !important;box-sizing:border-box}
-.pscr>div{max-width:100% !important}
+.scr{display:none !important}.mob{display:flex;min-height:100dvh}
+.pscr{padding:0 var(--spacing-xl) !important;box-sizing:border-box}.pscr>div{max-width:var(--width-xs) !important}
+.mail{padding:0 !important;gap:0 !important;background:var(--bg-primary) !important}
+.mail>dl,.mail article{max-width:var(--width-lg) !important;border:0 !important;border-radius:0 !important;padding:var(--spacing-xl) !important}
+.mail>dl{border-bottom:1px solid var(--border-secondary) !important;column-gap:var(--spacing-xl) !important}
+.mail article{gap:var(--spacing-2xl) !important}.mail article h1{font-size:var(--text-xl) !important;line-height:var(--text-xl--line-height) !important}
+.mail article p{font-size:var(--text-sm) !important;line-height:var(--text-sm--line-height) !important}
+.mail th{padding:var(--spacing-md) 0 var(--spacing-md) var(--spacing-lg) !important;width:auto !important}.mail td{padding:var(--spacing-md) var(--spacing-lg) !important}
+
 }
 </style>
 </head>
@@ -117,6 +93,26 @@ a{color:var(--text-brand-secondary)}a:hover{color:var(--text-brand-secondary_hov
 </section>
 
 </main>
+</div>
+<div class="mob m-linked" data-product="topin-tech" data-theme="light" style="flex-direction: column; box-sizing: border-box; background: var(--bg-primary); font-family: var(--font-body)">
+<header style="flex: none; height: calc(var(--spacing) * 14); box-sizing: border-box; padding: 0 var(--spacing-xl); background: var(--bg-primary); border-bottom: 1px solid var(--border-secondary); display: flex; align-items: center; justify-content: space-between"><img src="../assets/topin-logo.svg" alt="topin.tech" style="display: block; height: var(--spacing-3xl); width: auto"></header>
+<main style="flex: 1 0 auto; width: 100%; max-width: var(--width-sm); margin: 0 auto; box-sizing: border-box; padding: var(--spacing-xl) var(--spacing-xl) var(--spacing-3xl); display: flex; flex-direction: column; gap: var(--spacing-3xl)">
+<div style="display: flex; flex-direction: column; gap: var(--spacing-md)">
+<ol aria-label="Linking steps" style="list-style: none; margin: 0; padding: 0; display: flex; gap: var(--spacing-md)"><li style="flex: 1; height: var(--spacing-xs); border-radius: var(--radius-full); background: var(--fg-brand-primary)"><span class="vh">Topin Login, done</span></li><li style="flex: 1; height: var(--spacing-xs); border-radius: var(--radius-full); background: var(--fg-brand-primary)"><span class="vh">NxtWave Login, done</span></li><li style="flex: 1; height: var(--spacing-xs); border-radius: var(--radius-full); background: var(--fg-brand-primary)"><span class="vh">Confirm Account, done</span></li></ol>
+<div aria-hidden="true" style="display: flex; justify-content: space-between; font-family: var(--font-body); font-size: var(--text-sm); line-height: var(--text-sm--line-height); font-weight: var(--font-weight-semibold); color: var(--text-brand-secondary)"><span>Confirm Account</span><span style="font-weight: var(--font-weight-medium); color: var(--text-tertiary)">Done</span></div>
+</div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: var(--spacing-xl); padding-top: var(--spacing-xl)"><span class="pop" aria-hidden="true" style="width: var(--spacing-6xl); height: var(--spacing-6xl); margin-bottom: var(--spacing-xs); border-radius: var(--radius-full); background: var(--bg-success-solid); color: var(--fg-white); display: flex; align-items: center; justify-content: center"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display: block; width: var(--spacing-3xl); height: var(--spacing-3xl)"><path d="M20 6 9 17l-5-5"></path></svg></span><div style="display: flex; flex-direction: column; gap: var(--spacing-xs); text-align: center">
+<h1 style="margin: 0; font-family: var(--font-display); font-size: var(--text-xl); line-height: var(--text-xl--line-height); font-weight: var(--font-weight-semibold); color: var(--text-primary)">Account Linked Successfully</h1>
+<p role="status" style="margin: 0; font-family: var(--font-body); font-size: var(--text-sm); line-height: var(--text-sm--line-height); font-weight: var(--font-weight-normal); color: var(--text-tertiary)">Your assessment results will now sync to your NxtWave account.</p>
+</div></div>
+<div style="display: flex; flex-direction: column; gap: var(--spacing-md)"><div style="background: var(--bg-primary); border: 1px solid var(--border-secondary); border-radius: var(--radius-xl)"><div style="display: flex; align-items: center; gap: var(--spacing-lg); padding: var(--spacing-lg) var(--spacing-xl)"><span aria-hidden="true" style="flex: none; box-sizing: border-box; width: var(--spacing-5xl); height: var(--spacing-5xl); border-radius: var(--radius-full); background: var(--bg-tertiary); display: flex; align-items: center; justify-content: center; font-family: var(--font-body); font-size: var(--text-md); line-height: var(--text-md--line-height); font-weight: var(--font-weight-semibold); color: var(--text-quaternary)"><span>A</span></span><div style="min-width: 0"><div style="font-family: var(--font-body); font-size: var(--text-sm); line-height: var(--text-sm--line-height); font-weight: var(--font-weight-normal); color: var(--text-tertiary)">NxtWave Account</div><div style="font-family: var(--font-body); font-size: var(--text-md); line-height: var(--text-md--line-height); font-weight: var(--font-weight-semibold); color: var(--text-primary)"><span>Ananya Reddy</span></div><div style="font-family: var(--font-body); font-size: var(--text-sm); line-height: var(--text-sm--line-height); font-weight: var(--font-weight-normal); color: var(--text-tertiary)"><span class="vh">Mobile number </span><span>+91 9876543821</span></div></div></div><div aria-hidden="true" style="height: 1px; background: var(--border-secondary)"></div><div style="display: flex; align-items: center; gap: var(--spacing-lg); padding: var(--spacing-lg) var(--spacing-xl)"><span aria-hidden="true" style="flex: none; box-sizing: border-box; width: var(--spacing-5xl); height: var(--spacing-5xl); border-radius: var(--radius-full); background: var(--bg-tertiary); display: flex; align-items: center; justify-content: center; "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; width: var(--spacing-2xl); height: var(--spacing-2xl); color: var(--fg-quaternary)"><path d="m2 7 8.165 5.715c.661.463.992.695 1.351.784a2 2 0 0 0 .968 0c.36-.09.69-.32 1.351-.784L22 7M6.8 20h10.4c1.68 0 2.52 0 3.162-.327a3 3 0 0 0 1.311-1.311C22 17.72 22 16.88 22 15.2V8.8c0-1.68 0-2.52-.327-3.162a3 3 0 0 0-1.311-1.311C19.72 4 18.88 4 17.2 4H6.8c-1.68 0-2.52 0-3.162.327a3 3 0 0 0-1.311 1.311C2 6.28 2 7.12 2 8.8v6.4c0 1.68 0 2.52.327 3.162a3 3 0 0 0 1.311 1.311C4.28 20 5.12 20 6.8 20Z"></path></svg></span><div style="min-width: 0"><div style="font-family: var(--font-body); font-size: var(--text-sm); line-height: var(--text-sm--line-height); font-weight: var(--font-weight-normal); color: var(--text-tertiary)">Topin Email</div><div style="overflow-wrap: anywhere; font-family: var(--font-body); font-size: var(--text-md); line-height: var(--text-md--line-height); font-weight: var(--font-weight-semibold); color: var(--text-primary)"><span>ananya.reddy@gmail.com</span></div></div></div></div><p style="margin: 0; font-family: var(--font-body); font-size: var(--text-sm); line-height: var(--text-sm--line-height); font-weight: var(--font-weight-normal); color: var(--text-tertiary)">Use this email to log in and attempt all future assessments on Topin.</p></div>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--spacing-lg)"><li style="display: flex; align-items: flex-start; gap: var(--spacing-md); font-family: var(--font-body); font-size: var(--text-sm); line-height: var(--text-sm--line-height); font-weight: var(--font-weight-medium); color: var(--text-secondary)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; display: block; width: var(--spacing-2xl); height: var(--spacing-2xl); color: var(--fg-brand-primary)"><path d="M20 6 9 17l-5-5"></path></svg><span>Your upcoming assessments are ready to take</span></li><li style="display: flex; align-items: flex-start; gap: var(--spacing-md); font-family: var(--font-body); font-size: var(--text-sm); line-height: var(--text-sm--line-height); font-weight: var(--font-weight-medium); color: var(--text-secondary)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; display: block; width: var(--spacing-2xl); height: var(--spacing-2xl); color: var(--fg-brand-primary)"><path d="M20 6 9 17l-5-5"></path></svg><span>Past reports may take a few moments to appear</span></li></ul>
+</main>
+<div class="foot" style="position: sticky; bottom: 0; flex: none; background: var(--bg-primary); border-top: 1px solid var(--border-secondary)">
+<div style="width: 100%; max-width: var(--width-sm); margin: 0 auto; box-sizing: border-box; padding: var(--spacing-lg) var(--spacing-xl) var(--spacing-xl); display: flex; flex-direction: column; gap: var(--spacing-md)">
+<a class="pri" href="01-topin-login.html" style="display: flex; align-items: center; justify-content: center; width: 100%; box-sizing: border-box; padding: calc(var(--spacing) * 2.5) var(--spacing-xl); min-height: var(--spacing-6xl); border-radius: var(--radius-md); font-family: var(--font-body); font-size: var(--text-md); line-height: var(--text-md--line-height); font-weight: var(--font-weight-semibold); text-decoration: none; cursor: pointer; border: 1px solid transparent; background: var(--bg-brand-solid); color: var(--text-primary_on-brand); box-shadow: var(--shadow-xs-skeuomorphic)">Log In to Topin</a>
+</div>
+</div>
 </div>
 </body>
 </html>
