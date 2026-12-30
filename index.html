@@ -931,7 +931,7 @@ class Component extends DCLogic {
     const other = s.kase === 'other' && !s.switched;
     const mobile = other ? '+91 9123456507' : s.kase === 'two' && !s.switched ? '+91 8897654321' : '+91 9876543821';
     const names = { login: 'Topin Login', before: 'Before You Start', nxt: 'NxtWave Login', confirm: 'Confirm Your Account', existing: 'Confirm Account: Already Logged In', linking: 'Linking Account', linked: 'Account Linked', wrong: 'Wrong Account', elsewhere: 'Already Linked', home: 'Assessment Home', flow: 'User Flow' };
-    const labels = [['new', 'New Student'], ['other', 'Linked to Another Email']];
+    const labels = [['new', 'New Student'], ['other', 'Already Linked']];
     const out = {
       cases: labels.map(([id, label]) => ({
         label, on: s.kase === id, pick: () => this.setState(this.fresh(id)),
