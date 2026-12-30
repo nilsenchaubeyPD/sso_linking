@@ -356,7 +356,14 @@ a{color:var(--text-brand-secondary)}a:hover{color:var(--text-brand-secondary_hov
 </div>
 <p style="margin: 0; font-size: var(--text-sm); line-height: var(--text-sm--line-height); font-weight: var(--font-weight-normal); color: var(--text-tertiary)">Use this email to log in and attempt all future assessments.</p>
 </div>
+<div>
+<span data-if="notAgreed" style="display: none">
 <button type="button" class="pri" data-click="notMine" style="margin-top: var(--spacing-md); display: flex; align-items: center; justify-content: center; width: 100%; box-sizing: border-box; padding: var(--spacing-lg) calc(var(--spacing) * 4.5); border-radius: var(--radius-md); font-family: var(--font-body); font-size: var(--text-md); line-height: var(--text-md--line-height); font-weight: var(--font-weight-semibold); text-decoration: none; cursor: pointer; border: 1px solid transparent; background: var(--bg-brand-solid); color: var(--text-primary_on-brand); box-shadow: var(--shadow-xs-skeuomorphic)">Not Me, Switch Account</button>
+</span>
+<span data-if="agreed" style="display: none">
+<button type="button" class="sec" data-click="notMine" style="margin-top: var(--spacing-md); display: flex; align-items: center; justify-content: center; width: 100%; box-sizing: border-box; padding: var(--spacing-lg) calc(var(--spacing) * 4.5); border-radius: var(--radius-md); font-family: var(--font-body); font-size: var(--text-md); line-height: var(--text-md--line-height); font-weight: var(--font-weight-semibold); text-decoration: none; cursor: pointer; border: 1px solid var(--border-primary); background: var(--bg-primary); color: var(--text-secondary); box-shadow: var(--shadow-xs)">Not Me, Switch Account</button>
+</span>
+</div>
 <div aria-hidden="true" style="height: 1px; background: var(--border-secondary)"></div>
 <div style="display: flex; flex-direction: column; gap: var(--spacing-sm)">
 <label style="display: flex; align-items: flex-start; gap: var(--spacing-lg); cursor: pointer">
@@ -371,7 +378,7 @@ a{color:var(--text-brand-secondary)}a:hover{color:var(--text-brand-secondary_hov
 </div>
 <div>
 <span data-if="agreed" style="display: none">
-<button type="button" class="sec" data-click="link" style="display: flex; align-items: center; justify-content: center; width: 100%; box-sizing: border-box; padding: var(--spacing-lg) calc(var(--spacing) * 4.5); border-radius: var(--radius-md); font-family: var(--font-body); font-size: var(--text-md); line-height: var(--text-md--line-height); font-weight: var(--font-weight-semibold); text-decoration: none; cursor: pointer; border: 1px solid var(--border-primary); background: var(--bg-primary); color: var(--text-secondary); box-shadow: var(--shadow-xs)">Yes, Link This Account</button>
+<button type="button" class="pri" data-click="link" style="display: flex; align-items: center; justify-content: center; width: 100%; box-sizing: border-box; padding: var(--spacing-lg) calc(var(--spacing) * 4.5); border-radius: var(--radius-md); font-family: var(--font-body); font-size: var(--text-md); line-height: var(--text-md--line-height); font-weight: var(--font-weight-semibold); text-decoration: none; cursor: pointer; border: 1px solid transparent; background: var(--bg-brand-solid); color: var(--text-primary_on-brand); box-shadow: var(--shadow-xs-skeuomorphic)">Yes, Link This Account</button>
 </span>
 <span data-if="notAgreed" style="display: none">
 <button type="button" disabled style="display: flex; align-items: center; justify-content: center; width: 100%; box-sizing: border-box; padding: var(--spacing-lg) calc(var(--spacing) * 4.5); border-radius: var(--radius-md); font-family: var(--font-body); font-size: var(--text-md); line-height: var(--text-md--line-height); font-weight: var(--font-weight-semibold); text-decoration: none; cursor: not-allowed; opacity: 0.5; border: 1px solid transparent; background: var(--bg-brand-solid); color: var(--text-primary_on-brand); box-shadow: var(--shadow-xs-skeuomorphic)">Yes, Link This Account</button>
