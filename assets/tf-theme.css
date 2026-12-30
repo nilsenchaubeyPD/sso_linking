@@ -136,9 +136,9 @@
 }
 
 /* Buttons: Primary and Neutral, size Large */
-.scr main a.pri, .scr main a.sec, .scr main button { min-height: 44px; padding: 12px 24px !important; font-size: 14px !important; line-height: 20px !important; font-weight: 500 !important; border-radius: 8px !important; }
+.scr main .pri, .scr main .sec, .scr main button[disabled] { min-height: 44px; padding: 12px 24px !important; font-size: 14px !important; line-height: 20px !important; font-weight: 500 !important; border-radius: 8px !important; }
 .scr main .pri, .scr main button[aria-busy] { border: 0 !important; box-shadow: inset 0 -1px 0 rgba(0,0,0,.2), 0 1px 0 rgba(0,0,0,.08) !important; }
-.scr main a.sec { padding: 11px 23px !important; }
+.scr main .sec { padding: 11px 23px !important; }
 .scr main .sec, .ctl .fab { box-shadow: 0 1px 2px rgba(0,0,0,.08) !important; }
 .scr main .pri:active { background: var(--tf-blue-800) !important; }
 .scr .sec:hover { background: var(--tf-blue-gray-100) !important; }
