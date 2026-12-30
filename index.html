@@ -990,10 +990,9 @@ class Component extends DCLogic {
       back: () => this.go(s.from),
       retry: () => this.go('nxt', { switched: true }),
       link: () => {
-        if (other) return this.go('elsewhere');
         this.go('linking', { guest: s.screen === 'existing' });
         clearTimeout(this.timer);
-        this.timer = setTimeout(() => { if (this.state.screen === 'linking') this.go('linked', { isLinked: true }); }, 2000);
+        this.timer = setTimeout(() => { if (this.state.screen === 'linking') other ? this.go('elsewhere') : this.go('linked', { isLinked: true }); }, 2000);
       },
       relogin: () => this.go('login'),
       useLinked: () => this.go('login', { isLinked: true, email: 'karthik.rao@gmail.com' }),
