@@ -181,3 +181,4 @@
 .scr main label > span:last-child span { font-size: 14px !important; line-height: 20px !important; color: var(--tf-blue-gray-700) !important; }
 .scr main label > span:first-child { padding-top: 2px !important; }
 .scr .box ~ svg, .scr .box ~ * svg { top: 4px !important; }
+.scr [role="note"] strong { color: var(--tf-amber-800) !important; }
