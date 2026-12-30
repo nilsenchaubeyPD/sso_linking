@@ -127,6 +127,10 @@
   --utility-neutral-700: var(--tf-blue-gray-700);
   --utility-neutral-800: var(--tf-blue-gray-800);
   --utility-neutral-900: var(--tf-blue-gray-900);
+  --text-xl--line-height: 28px;
+  --text-display-md--line-height: 40px;
+  --radius-lg: 8px;
+  --radius-3xl: 24px;
   --font-body: "Inter", system-ui, sans-serif;
   --font-display: "Inter", system-ui, sans-serif;
 }
@@ -161,3 +165,19 @@
 .scr [role="note"] > svg { color: var(--tf-amber-500) !important; }
 .scr [role="note"] div > div { color: var(--tf-amber-800) !important; }
 .scr [role="note"] p { color: var(--tf-amber-700) !important; }
+/* Plain button, size Small (always underlined here so it reads as a link) */
+.scr .lnk:hover { color: var(--tf-blue-700) !important; }
+.scr .lnk:active { color: var(--tf-blue-800) !important; background: var(--tf-blue-50) !important; }
+.scr .lnk:focus-visible { outline: none; box-shadow: 0 0 0 1px #fff, 0 0 0 3px var(--tf-blue-500) !important; }
+/* Headings: Inter Semi Bold, no letter spacing */
+.scr h1 { letter-spacing: 0 !important; }
+/* Input group: 14px text, 38px field, 4px under the label, 8px above the help text */
+.scr div:has(> div > [data-email]) { gap: 4px !important; }
+.scr div:has(> [data-email]) { min-height: 38px; box-sizing: border-box; padding: 9px 14px !important; gap: 8px !important; border-radius: 8px !important; }
+.scr [data-email] { font-size: 14px !important; line-height: 20px !important; font-weight: 400 !important; }
+.scr div:has(> [data-email]) + p { margin-top: 4px !important; color: var(--tf-blue-gray-700) !important; }
+/* Checkbox label */
+.scr main label { gap: 8px !important; }
+.scr main label > span:last-child span { font-size: 14px !important; line-height: 20px !important; color: var(--tf-blue-gray-700) !important; }
+.scr main label > span:first-child { padding-top: 2px !important; }
+.scr .box ~ svg, .scr .box ~ * svg { top: 4px !important; }
