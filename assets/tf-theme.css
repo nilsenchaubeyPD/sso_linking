@@ -20,6 +20,16 @@
   --tf-blue-gray-700: #334155;
   --tf-blue-gray-800: #1e293b;
   --tf-blue-gray-900: #0f172a;
+  --tf-red-50: #fef2f2;
+  --tf-red-100: #fee2e2;
+  --tf-red-200: #fecaca;
+  --tf-red-300: #fca5a5;
+  --tf-red-400: #f87171;
+  --tf-red-500: #ef4444;
+  --tf-red-600: #dc2626;
+  --tf-red-700: #b91c1c;
+  --tf-red-800: #991b1b;
+  --tf-red-900: #7f1d1d;
   --tf-amber-50: #fffbeb;
   --tf-amber-100: #fef3c7;
   --tf-amber-200: #fde68a;
@@ -188,3 +198,6 @@
 .scr .logout::after { content: "Log out from Topin"; content: "Log out from Topin" / ""; top: calc(100% + var(--spacing-md)); padding: var(--spacing-md) var(--spacing-lg); border-radius: var(--radius-md); color: var(--text-white); font-size: var(--text-sm); line-height: var(--text-sm--line-height); font-weight: var(--font-weight-semibold); white-space: nowrap; }
 .scr .logout:hover::before, .scr .logout:hover::after, .scr .logout:focus-visible::before, .scr .logout:focus-visible::after { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
 @media (prefers-reduced-motion: reduce) { .scr .logout::before, .scr .logout::after { transition: none; } }
+/* Back link inside the card */
+.scr .back:hover { color: var(--text-primary) !important; }
+.scr .back:focus-visible { outline: none; box-shadow: 0 0 0 1px #fff, 0 0 0 3px var(--tf-blue-500); }
