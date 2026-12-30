@@ -18,12 +18,14 @@ Click the round icon at the bottom left to switch between student cases:
 | Has Two Mobile Numbers | Logs in with the second number, sees it on confirm, switches and logs in with the primary one |
 | Linked to Another Email | NxtWave login, then log in with the linked email or switch account |
 
+The same menu has **User Flow**, which opens the full flow diagram. Click it again to go back.
+
 ## What is in here
 
 - `index.html`: the clickable prototype
 - `screens/`: each screen on its own, plus the user flow diagram
 - `screenshots/`: a picture of each screen (1440x900), with phone versions (360 wide) in `screenshots/mobile/`
-- `assets/`: WaveKit Topin tokens, logo and the small script that runs the prototype
+- `assets/`: WaveKit Topin tokens (terracotta, used on mobile), the TF Design System blue theme (used on desktop), logos and the small script that runs the prototype
 
 ## Notes
 

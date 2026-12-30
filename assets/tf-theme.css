@@ -1,0 +1,163 @@
+/* Blue theme from the TF Design System (Figma). Load after topin-tokens.css. The layout and spacing stay the same. */
+[data-product=topin-tech][data-theme=light] {
+  --tf-blue-50: #eff6ff;
+  --tf-blue-100: #dbeafe;
+  --tf-blue-200: #bfdbfe;
+  --tf-blue-300: #93c5fd;
+  --tf-blue-400: #60a5fa;
+  --tf-blue-500: #3b82f6;
+  --tf-blue-600: #2563eb;
+  --tf-blue-700: #1d4ed8;
+  --tf-blue-800: #1e40af;
+  --tf-blue-900: #1e3a8a;
+  --tf-blue-gray-50: #f8fafc;
+  --tf-blue-gray-100: #f1f5f9;
+  --tf-blue-gray-200: #e2e8f0;
+  --tf-blue-gray-300: #cbd5e1;
+  --tf-blue-gray-400: #94a3b8;
+  --tf-blue-gray-500: #64748b;
+  --tf-blue-gray-600: #475569;
+  --tf-blue-gray-700: #334155;
+  --tf-blue-gray-800: #1e293b;
+  --tf-blue-gray-900: #0f172a;
+  --tf-amber-50: #fffbeb;
+  --tf-amber-100: #fef3c7;
+  --tf-amber-200: #fde68a;
+  --tf-amber-300: #fcd34d;
+  --tf-amber-400: #fbbf24;
+  --tf-amber-500: #f59e0b;
+  --tf-amber-600: #d97706;
+  --tf-amber-700: #b45309;
+  --tf-amber-800: #92400e;
+  --tf-amber-900: #78350f;
+  --bg-brand-primary: var(--tf-blue-50);
+  --bg-brand-primary_alt: var(--tf-blue-50);
+  --bg-brand-secondary: var(--tf-blue-100);
+  --bg-brand-section: var(--tf-blue-800);
+  --bg-brand-section_subtle: var(--tf-blue-700);
+  --bg-brand-solid: var(--tf-blue-600);
+  --bg-brand-solid_hover: var(--tf-blue-700);
+  --bg-overlay: var(--tf-blue-gray-900);
+  --bg-primary-solid: var(--tf-blue-gray-900);
+  --bg-primary_hover: var(--tf-blue-gray-50);
+  --bg-quaternary: var(--tf-blue-gray-200);
+  --bg-secondary: var(--tf-blue-gray-50);
+  --bg-secondary-solid: var(--tf-blue-gray-600);
+  --bg-secondary_alt: var(--tf-blue-gray-50);
+  --bg-secondary_hover: var(--tf-blue-gray-100);
+  --bg-tertiary: var(--tf-blue-gray-100);
+  --bg-warning-primary: var(--tf-amber-50);
+  --bg-warning-secondary: var(--tf-amber-100);
+  --bg-warning-solid: var(--tf-amber-600);
+  --border-brand: var(--tf-blue-500);
+  --border-brand_alt: var(--tf-blue-600);
+  --border-primary: var(--tf-blue-gray-300);
+  --border-secondary: var(--tf-blue-gray-200);
+  --border-tertiary: var(--tf-blue-gray-100);
+  --border-warning: var(--tf-amber-500);
+  --border-warning_subtle: var(--tf-amber-300);
+  --focus-ring: var(--tf-blue-500);
+  --fg-brand-primary: var(--tf-blue-600);
+  --fg-brand-primary_alt: var(--tf-blue-600);
+  --fg-brand-secondary: var(--tf-blue-500);
+  --fg-brand-secondary_alt: var(--tf-blue-500);
+  --fg-brand-secondary_hover: var(--tf-blue-600);
+  --fg-primary: var(--tf-blue-gray-900);
+  --fg-quaternary: var(--tf-blue-gray-400);
+  --fg-quaternary_hover: var(--tf-blue-gray-500);
+  --fg-secondary: var(--tf-blue-gray-700);
+  --fg-secondary_hover: var(--tf-blue-gray-800);
+  --fg-tertiary: var(--tf-blue-gray-600);
+  --fg-tertiary_hover: var(--tf-blue-gray-700);
+  --fg-warning-primary: var(--tf-amber-600);
+  --fg-warning-secondary: var(--tf-amber-500);
+  --text-brand-primary: var(--tf-blue-900);
+  --text-brand-secondary: var(--tf-blue-700);
+  --text-brand-secondary_hover: var(--tf-blue-800);
+  --text-brand-tertiary: var(--tf-blue-600);
+  --text-brand-tertiary_alt: var(--tf-blue-600);
+  --text-placeholder: var(--tf-blue-gray-500);
+  --text-primary: var(--tf-blue-gray-900);
+  --text-quaternary: var(--tf-blue-gray-500);
+  --text-secondary: var(--tf-blue-gray-700);
+  --text-secondary_hover: var(--tf-blue-gray-800);
+  --text-secondary_on-brand: var(--tf-blue-200);
+  --text-tertiary: var(--tf-blue-gray-600);
+  --text-tertiary_hover: var(--tf-blue-gray-700);
+  --text-tertiary_on-brand: var(--tf-blue-200);
+  --text-warning-primary: var(--tf-amber-600);
+  --brand: var(--tf-blue-600);
+  --warning: var(--tf-amber-600);
+  --footer-button-fg: var(--tf-blue-200);
+  --featured-icon-light-fg-brand: var(--tf-blue-600);
+  --featured-icon-light-fg-gray: var(--tf-blue-gray-500);
+  --icon-fg-brand: var(--tf-blue-600);
+  --icon-fg-brand_on-brand: var(--tf-blue-200);
+  --screen-mockup-border: var(--tf-blue-gray-900);
+  --slider-handle-border: var(--tf-blue-600);
+  --text-editor-icon-fg: var(--tf-blue-gray-400);
+  --text-editor-icon-fg_active: var(--tf-blue-gray-500);
+  --toggle-border: var(--tf-blue-gray-300);
+  --toggle-slim-border_pressed: var(--tf-blue-600);
+  --toggle-slim-border_pressed-hover: var(--tf-blue-700);
+  --tooltip-supporting-text: var(--tf-blue-gray-300);
+  --utility-brand-100: var(--tf-blue-100);
+  --utility-brand-100_alt: var(--tf-blue-100);
+  --utility-brand-200: var(--tf-blue-200);
+  --utility-brand-200_alt: var(--tf-blue-200);
+  --utility-brand-50: var(--tf-blue-50);
+  --utility-brand-500: var(--tf-blue-500);
+  --utility-brand-500_alt: var(--tf-blue-500);
+  --utility-brand-50_alt: var(--tf-blue-50);
+  --utility-brand-600: var(--tf-blue-600);
+  --utility-brand-600_alt: var(--tf-blue-600);
+  --utility-brand-700: var(--tf-blue-700);
+  --utility-brand-700_alt: var(--tf-blue-700);
+  --utility-brand-800: var(--tf-blue-800);
+  --utility-brand-800_alt: var(--tf-blue-800);
+  --utility-brand-900: var(--tf-blue-900);
+  --utility-brand-900_alt: var(--tf-blue-900);
+  --utility-neutral-100: var(--tf-blue-gray-100);
+  --utility-neutral-200: var(--tf-blue-gray-200);
+  --utility-neutral-300: var(--tf-blue-gray-300);
+  --utility-neutral-400: var(--tf-blue-gray-400);
+  --utility-neutral-50: var(--tf-blue-gray-50);
+  --utility-neutral-500: var(--tf-blue-gray-500);
+  --utility-neutral-600: var(--tf-blue-gray-600);
+  --utility-neutral-700: var(--tf-blue-gray-700);
+  --utility-neutral-800: var(--tf-blue-gray-800);
+  --utility-neutral-900: var(--tf-blue-gray-900);
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-display: "Inter", system-ui, sans-serif;
+}
+
+/* Buttons: Primary and Neutral, size Large */
+.scr main a.pri, .scr main a.sec, .scr main button { min-height: 44px; padding: 12px 24px !important; font-size: 14px !important; line-height: 20px !important; font-weight: 500 !important; border-radius: 8px !important; }
+.scr main .pri, .scr main button[aria-busy] { border: 0 !important; box-shadow: inset 0 -1px 0 rgba(0,0,0,.2), 0 1px 0 rgba(0,0,0,.08) !important; }
+.scr main a.sec { padding: 11px 23px !important; }
+.scr main .sec, .ctl .fab { box-shadow: 0 1px 2px rgba(0,0,0,.08) !important; }
+.scr main .pri:active { background: var(--tf-blue-800) !important; }
+.scr .sec:hover { background: var(--tf-blue-gray-100) !important; }
+.scr main button[disabled]:not([aria-busy]) { opacity: 1 !important; border: 0 !important; box-shadow: none !important; background: var(--tf-blue-gray-300) !important; color: var(--tf-blue-gray-400) !important; }
+.scr .pri:focus-visible, .scr .sec:focus-visible, .scr .box:focus-visible { box-shadow: 0 0 0 1px var(--tf-blue-gray-50), 0 0 0 3px var(--tf-blue-500) !important; }
+/* Steps: Circles */
+.scr ol[aria-label="Linking steps"] { font-weight: 500 !important; }
+.scr ol[aria-label="Linking steps"] > li > div > span:first-child { box-shadow: none !important; border: 1px solid var(--tf-blue-700) !important; background: var(--tf-blue-700) !important; }
+.scr ol[aria-label="Linking steps"] > li > div > span:nth-child(2) { border-top-width: 1px !important; }
+.scr ol[aria-label="Linking steps"] > li[aria-current] > div > span:first-child { background: var(--bg-primary) !important; }
+.scr ol[aria-label="Linking steps"] > li[aria-current] > div > span:first-child > span { width: 10px !important; height: 10px !important; background: var(--tf-blue-700) !important; }
+.scr ol[aria-label="Linking steps"] > li[aria-current] ~ li > div > span:first-child { border-color: var(--tf-blue-gray-400) !important; background: var(--bg-primary) !important; }
+.scr ol[aria-label="Linking steps"] > li[aria-current] ~ li > div > span:first-child > * { display: none !important; }
+.scr ol[aria-label="Linking steps"] > li[aria-current] > div > span:nth-child(2) { border-color: var(--tf-blue-gray-400) !important; }
+/* Card: Outline, elevation sm */
+.scr main > section[aria-label] { border-color: var(--tf-blue-gray-300) !important; border-radius: 24px !important; box-shadow: 0 1px 2px rgba(0,0,0,.08) !important; }
+/* Checkbox */
+.scr .box { width: 16px !important; height: 16px !important; border-radius: 4px !important; }
+.scr .box:hover { border-color: var(--tf-blue-gray-400) !important; }
+.scr .box + *, .scr .box ~ svg, .scr .box ~ * svg { width: 12px !important; height: 12px !important; left: 2px !important; top: 6px !important; }
+.scr label > span:first-child { padding-top: 4px !important; }
+/* Alert: Warning, with description */
+.scr [role="note"] { background: var(--tf-amber-50) !important; border-color: var(--tf-amber-300) !important; border-radius: 16px !important; box-shadow: none !important; padding: 12px 16px !important; gap: 8px !important; }
+.scr [role="note"] > svg { color: var(--tf-amber-500) !important; }
+.scr [role="note"] div > div { color: var(--tf-amber-800) !important; }
+.scr [role="note"] p { color: var(--tf-amber-700) !important; }

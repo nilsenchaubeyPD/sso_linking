@@ -21,6 +21,7 @@ class DCLogic {
     };
     document.addEventListener('click', run('data-click'));
     document.addEventListener('change', run('data-change'));
+    window.addEventListener('resize', () => this.render());
     this.render();
   }
 }
