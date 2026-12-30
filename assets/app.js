@@ -13,10 +13,10 @@ class DCLogic {
     document.querySelectorAll('[data-value]').forEach((el) => { el.value = get(el.dataset.value); });
     ['aria-pressed', 'aria-expanded'].forEach((a) => document.querySelectorAll('[data-' + a + ']').forEach((el) => el.setAttribute(a, String(!!get(el.getAttribute('data-' + a))))));
     this.vals = vals;
-    document.querySelectorAll('[data-ref]').forEach((el) => {
+    [false, true].forEach((pass) => document.querySelectorAll('[data-ref]').forEach((el) => {
       const shown = el.getClientRects().length > 0;
-      if (shown !== !!el.shown) { el.shown = shown; get(el.dataset.ref)(shown ? el : null); }
-    });
+      if (shown === pass && shown !== !!el.shown) { el.shown = shown; get(el.dataset.ref)(shown ? el : null); }
+    }));
   }
   start() {
     const run = (attr) => (e) => {

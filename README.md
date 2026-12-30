@@ -22,7 +22,7 @@ The same menu has **User Flow**, which opens the full flow diagram. Click it aga
 - `index.html`: the clickable prototype
 - `screens/`: each screen on its own, plus the user flow diagram
 - `screenshots/`: a picture of each screen (1440x900), with phone versions (360 wide) in `screenshots/mobile/`
-- `assets/`: WaveKit Topin tokens (terracotta, used on mobile), the TF Design System blue theme (used on desktop), logos and the small script that runs the prototype
+- `assets/`: the design tokens and the TF Design System blue theme (used on desktop and mobile), logos and the small script that runs the prototype
 
 ## Notes
 
