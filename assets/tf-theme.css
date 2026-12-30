@@ -206,3 +206,7 @@
 .scr [role="note"][data-tone="error"] > svg { color: var(--tf-red-500) !important; }
 .scr [role="note"][data-tone="error"] p { color: var(--tf-red-700) !important; }
 .scr [role="note"][data-tone="error"] strong { color: var(--tf-red-800) !important; }
+/* Plain note: no box, amber icon, dark text */
+.scr [role="note"][data-tone="plain"] { background: none !important; border: 0 !important; border-radius: 0 !important; padding: 0 !important; }
+.scr [role="note"][data-tone="plain"] p { color: var(--tf-blue-gray-700) !important; }
+.scr [role="note"][data-tone="plain"] strong { color: var(--tf-blue-gray-900) !important; }
