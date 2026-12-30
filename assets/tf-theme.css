@@ -181,3 +181,10 @@
 .scr main label > span:first-child { padding-top: 2px !important; }
 .scr .box ~ svg, .scr .box ~ * svg { top: 4px !important; }
 .scr [role="note"] strong { color: var(--tf-amber-800) !important; }
+/* Tooltip (WaveKit spec, arrow top center) on Log Out in the top bar */
+.scr .logout { position: relative; }
+.scr .logout::before, .scr .logout::after { position: absolute; left: 50%; z-index: 20; opacity: 0; visibility: hidden; pointer-events: none; transform: translate(-50%, calc(var(--spacing-xs) * -1)); transition: opacity .15s ease-out, transform .15s ease-out, visibility .15s; background: var(--bg-primary-solid); }
+.scr .logout::before { content: ""; top: calc(100% + var(--spacing-xxs)); width: var(--spacing-xl); height: var(--spacing-md); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.scr .logout::after { content: "Log out from Topin"; content: "Log out from Topin" / ""; top: calc(100% + var(--spacing-md)); padding: var(--spacing-md) var(--spacing-lg); border-radius: var(--radius-md); color: var(--text-white); font-size: var(--text-sm); line-height: var(--text-sm--line-height); font-weight: var(--font-weight-semibold); white-space: nowrap; }
+.scr .logout:hover::before, .scr .logout:hover::after, .scr .logout:focus-visible::before, .scr .logout:focus-visible::after { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+@media (prefers-reduced-motion: reduce) { .scr .logout::before, .scr .logout::after { transition: none; } }
