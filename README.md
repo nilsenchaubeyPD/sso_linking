@@ -13,7 +13,7 @@ Click the round icon at the bottom left to switch between student cases:
 | Case | What happens |
 |---|---|
 | New Student | Topin login, NxtWave login, confirm, linked, Topin login again, assessment |
-| Already Linked | NxtWave login, then two quick questions that lead to one fix: log in with the linked email, log in with another number, or see that someone else linked it |
+| Already Linked | NxtWave login, confirm, then **Link My Account** shows that the account is already linked, with two quick questions that lead to one fix: log in with the linked email, log in with another number, or see that someone else linked it |
 
 The same menu has **User Flow**, which opens the full flow diagram. Click it again to go back.
 
