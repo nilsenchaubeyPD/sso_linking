@@ -16,6 +16,16 @@ a{color:var(--text-brand-secondary)}a:hover{color:var(--text-brand-secondary_hov
 @keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.08);opacity:1}100%{transform:scale(1)}}.pop{animation:pop .4s ease-out}
 @keyframes spk{0%{transform:translate(var(--dx),var(--dy)) scale(0);opacity:0}35%{transform:translate(0,0) scale(1.2);opacity:1}60%{transform:translate(0,0) scale(1);opacity:1}100%{transform:translate(calc(var(--dx) * -.3),calc(var(--dy) * -.3)) scale(0);opacity:0}}.spk{opacity:0;transform-box:fill-box;transform-origin:center;animation:spk 1.1s ease-out both}
 @media (prefers-reduced-motion:reduce){.spin{animation-duration:3s}.pop,.spk{animation:none}}
+.sparkle-tick{position:relative;isolation:isolate;width:40px;height:40px}
+.sparkle-tick canvas{position:absolute;left:50%;top:50%;width:260px;height:360px;transform:translate(-50%,-50%);pointer-events:none}
+.sparkle-tick svg{position:relative;z-index:1;display:block;width:100%;height:100%}
+.sparkle-tick circle{fill:#209744}
+.sparkle-tick path{fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1}
+.sparkle-tick svg.on{animation:sparkle-tick-pop .45s cubic-bezier(.3,1.5,.6,1)}
+.sparkle-tick svg.on path{animation:sparkle-tick-draw .3s .12s ease-out backwards}
+@keyframes sparkle-tick-pop{from{transform:scale(.6)}}
+@keyframes sparkle-tick-draw{from{stroke-dashoffset:1}}
+@media (prefers-reduced-motion:reduce){.sparkle-tick svg.on,.sparkle-tick svg.on path{animation:none}}
 
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.mob{display:none}
 @media (min-width: 1024px) and (max-width: 1279px){.scr>main{flex-wrap:nowrap !important;gap:var(--spacing-4xl) !important;padding:var(--spacing-5xl) !important}.scr>main>section{flex:1 1 0 !important;min-width:0 !important}.scr>main>section:first-of-type{flex-grow:1.6 !important}.scr>main ul>li>span:last-child{font-size:var(--text-md) !important;line-height:var(--text-md--line-height) !important}.scr>main ul>li>span:first-child{max-height:var(--text-md--line-height)}}
@@ -51,10 +61,10 @@ a{color:var(--text-brand-secondary)}a:hover{color:var(--text-brand-secondary_hov
 
 <section style="flex: 1 1 var(--width-sm); min-width: 0; display: flex; flex-direction: column; gap: var(--spacing-4xl)">
 <div role="status" style="display: flex; flex-direction: column; gap: var(--spacing-lg)">
-<span class="tickbox" aria-hidden="true" style="position: relative; display: block; width: var(--spacing-6xl); height: var(--spacing-6xl); margin-bottom: var(--spacing-xs)"><svg viewBox="0 0 96 96" fill="none" style="position: absolute; left: calc(var(--spacing-3xl) * -1); top: calc(var(--spacing-3xl) * -1); width: var(--spacing-9xl); height: var(--spacing-9xl); overflow: visible; pointer-events: none"><path class="spk" d="M82 7L84.5 13.5L91 16L84.5 18.5L82 25L79.5 18.5L73 16L79.5 13.5Z" fill="var(--bg-success-solid)" stroke="var(--bg-success-solid)" stroke-width="1" stroke-linejoin="round" style="--dx: -20px; --dy: 19px; animation-delay: 0.25s"></path><path class="spk" d="M12 24L13.7 28.3L18 30L13.7 31.7L12 36L10.3 31.7L6 30L10.3 28.3Z" fill="var(--fg-success-secondary)" stroke="var(--fg-success-secondary)" stroke-width="1" stroke-linejoin="round" style="--dx: 22px; --dy: 11px; animation-delay: 0.32s"></path><path class="spk" d="M84 66L85.7 70.3L90 72L85.7 73.7L84 78L82.3 73.7L78 72L82.3 70.3Z" fill="var(--fg-success-secondary)" stroke="var(--fg-success-secondary)" stroke-width="1" stroke-linejoin="round" style="--dx: -19px; --dy: -20px; animation-delay: 0.38s"></path><circle class="spk" cx="48" cy="8" r="2.5" fill="var(--fg-success-secondary)" style="--dx: 0px; --dy: 24px; animation-delay: 0.3s"></circle><circle class="spk" cx="92" cy="46" r="2.5" fill="var(--bg-success-solid)" style="--dx: -26px; --dy: 1px; animation-delay: 0.4s"></circle><circle class="spk" cx="14" cy="68" r="2.5" fill="var(--bg-success-solid)" style="--dx: 16px; --dy: -22px; animation-delay: 0.35s"></circle></svg><span class="pop" aria-hidden="true" style="width: var(--spacing-6xl); height: var(--spacing-6xl); border-radius: var(--radius-full); background: var(--bg-success-solid); color: var(--fg-white); display: flex; align-items: center; justify-content: center"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display: block; width: var(--spacing-3xl); height: var(--spacing-3xl)"><path d="M20 6 9 17l-5-5"></path></svg></span></span><!--/tickbox-->
-<h1 style="margin: 0; font-family: var(--font-display); font-size: var(--text-display-md); line-height: var(--text-display-md--line-height); font-weight: var(--font-weight-semibold); letter-spacing: -0.02em; color: var(--text-primary)">Account Linked Successfully</h1>
+<div class="sparkle-tick" data-ref="sparkRef" aria-hidden="true" style="margin-bottom: var(--spacing-xs)"><canvas></canvas><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="20"></circle><path pathLength="1" transform="translate(8 8)" d="M4 12l5 5L20 6"></path></svg></div>
+<h1 style="position: relative; z-index: 1; margin: 0; font-family: var(--font-display); font-size: var(--text-display-md); line-height: var(--text-display-md--line-height); font-weight: var(--font-weight-semibold); letter-spacing: -0.02em; color: var(--text-primary)">Account Linked Successfully</h1>
 </div>
-<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--spacing-xl)">
+<ul style="position: relative; z-index: 1; list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--spacing-xl)">
 <li style="display: flex; align-items: flex-start; gap: var(--spacing-xl)">
 <span style="flex: none; padding-top: var(--spacing-xxs)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; width: var(--spacing-3xl); height: var(--spacing-3xl); color: var(--bg-success-solid); display: block"><path d="M20 6 9 17l-5-5"></path></svg></span>
 <span style="flex: 1; min-width: 0; font-size: var(--text-lg); line-height: var(--text-lg--line-height); font-weight: var(--font-weight-medium); color: var(--text-secondary)">You're ready to take assessments on Topin.</span>
@@ -115,5 +125,75 @@ a{color:var(--text-brand-secondary)}a:hover{color:var(--text-brand-secondary_hov
 </div>
 </div>
 </div>
+<script src="../assets/app.js"></script>
+<script>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = {}; this.sparkRef = (el) => this.sparkle(el); }
+  sparkle(box) {
+    if (this.stopSparks) { this.stopSparks(); this.stopSparks = null; }
+    if (!box) return;
+    const SET = { colors: ['#FFC53D', '#FF7A59', '#F25CA2', '#7C6CF2', '#2FB8E6'], speed: 0.6, pops: 2, gap: 0.13, perPop: 11, power: 270, gravity: 150, fade: 1.6, pause: 700, drag: 2.3 };
+    const cv = box.querySelector('canvas'), cx = cv.getContext('2d'), tick = box.querySelector('svg');
+    const calm = matchMedia('(prefers-reduced-motion: reduce)');
+    const rnd = (a, b) => a + Math.random() * (b - a);
+    let bits = [], W = 0, H = 0, last = 0, raf = 0, timer = 0;
+    const fit = () => {
+      const d = Math.min(devicePixelRatio || 1, 2);
+      W = cv.offsetWidth; H = cv.offsetHeight; cv.width = W * d; cv.height = H * d;
+      cx.setTransform(d, 0, 0, d, 0, 0);
+    };
+    const star = (r) => {
+      const n = r * 0.12;
+      cx.beginPath(); cx.moveTo(0, -r);
+      cx.quadraticCurveTo(n, -n, r, 0); cx.quadraticCurveTo(n, n, 0, r);
+      cx.quadraticCurveTo(-n, n, -r, 0); cx.quadraticCurveTo(-n, -n, 0, -r); cx.fill();
+    };
+    const pop = (t) => { const u = Math.min(t / 0.32, 1) - 1; return 1 + 2.9 * u ** 3 + 1.9 * u ** 2; };
+    const step = (now) => {
+      const dt = Math.min((now - last) / 1000, 0.033) * SET.speed; last = now;
+      cx.clearRect(0, 0, W, H);
+      const k = Math.exp(-SET.drag * dt);
+      for (const b of bits) {
+        b.t += dt;
+        if (b.t < 0) continue;
+        if (!calm.matches) {
+          b.vx *= k; b.vy = b.vy * k + SET.gravity * dt;
+          b.x += (b.vx + Math.sin(b.t * b.f + b.sway) * 14 * Math.min(b.t, 1)) * dt;
+          b.y += b.vy * dt; b.rot += b.spin * dt;
+        }
+        const left = (b.life - b.t) / SET.fade;
+        const size = pop(b.t) * (0.85 + 0.15 * Math.sin(b.t * b.f + b.sway)) * Math.min(1, 0.4 + left * 0.6);
+        if (left <= 0 || size <= 0) continue;
+        cx.save(); cx.globalAlpha = Math.min(1, left); cx.fillStyle = b.c; cx.translate(b.x, b.y); cx.rotate(b.rot);
+        const r = b.r * size;
+        if (b.kind === 'star') star(r * 1.8);
+        else { cx.beginPath(); if (b.kind === 'circle') cx.arc(0, 0, r * 0.8, 0, 7); else cx.roundRect(-r, -r, r * 2, r * 2, r * 0.3); cx.fill(); }
+        cx.restore();
+      }
+      bits = bits.filter((b) => b.t < b.life && b.y < H + 40);
+      raf = bits.length ? requestAnimationFrame(step) : 0;
+      if (!raf && !calm.matches) timer = setTimeout(fire, SET.pause);
+    };
+    const fire = () => {
+      const x = W / 2, y = H / 2;
+      tick.classList.add('on');
+      for (let p = 0; p < SET.pops; p++) for (let i = 0; i < SET.perPop; i++) {
+        const a = (i + p / 2 + rnd(-0.3, 0.3)) / SET.perPop * Math.PI * 2, v = SET.power * 0.85 * rnd(0.55, 1);
+        bits.push({
+          x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 75, t: -p * SET.gap - rnd(0, 0.05), life: rnd(2, 2.6), r: rnd(2.2, 3.8),
+          kind: i % 11 === 0 ? 'star' : i % 3 === 0 ? 'circle' : 'square', c: SET.colors[Math.random() * SET.colors.length | 0],
+          rot: rnd(-0.4, 0.4), spin: rnd(-1.2, 1.2), sway: rnd(0, 6.3), f: rnd(3, 5)
+        });
+      }
+      if (calm.matches) for (const b of bits) if (b.t <= 0) { b.x = x + rnd(-0.4, 0.4) * W; b.y = y - rnd(0.05, 0.5) * H; b.life = 1.8; }
+      if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); }
+    };
+    fit(); addEventListener('resize', fit); timer = setTimeout(fire, 400);
+    this.stopSparks = () => { clearTimeout(timer); cancelAnimationFrame(raf); removeEventListener('resize', fit); tick.classList.remove('on'); cx.clearRect(0, 0, W, H); };
+  }
+  renderVals() { return { sparkRef: this.sparkRef }; }
+}
+new Component({}).start();
+</script>
 </body>
 </html>
