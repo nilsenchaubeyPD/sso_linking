@@ -201,3 +201,8 @@
 /* Back link inside the card */
 .scr .back:hover { color: var(--text-primary) !important; }
 .scr .back:focus-visible { outline: none; box-shadow: 0 0 0 1px #fff, 0 0 0 3px var(--tf-blue-500); }
+/* Error alert: same pattern as the warning, in red */
+.scr [role="note"][data-tone="error"] { background: var(--tf-red-50) !important; border-color: var(--tf-red-300) !important; }
+.scr [role="note"][data-tone="error"] > svg { color: var(--tf-red-500) !important; }
+.scr [role="note"][data-tone="error"] p { color: var(--tf-red-700) !important; }
+.scr [role="note"][data-tone="error"] strong { color: var(--tf-red-800) !important; }
