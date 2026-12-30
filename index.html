@@ -108,6 +108,7 @@ a{color:var(--text-brand-secondary)}a:hover{color:var(--text-brand-secondary_hov
 <p style="margin: 0; font-size: var(--text-sm); line-height: var(--text-sm--line-height); font-weight: var(--font-weight-normal); color: var(--text-tertiary)">Use this email to log in to Topin for future assessments.</p>
 </div>
 
+<div style="display: flex; flex-direction: column; gap: var(--spacing-xl)">
 <div style="display: flex; flex-direction: column; gap: var(--spacing-sm)">
 <label style="display: flex; align-items: flex-start; gap: var(--spacing-lg); cursor: pointer">
 <span style="position: relative; flex: none; display: flex; padding-top: var(--spacing-xxs)">
@@ -120,7 +121,7 @@ a{color:var(--text-brand-secondary)}a:hover{color:var(--text-brand-secondary_hov
 </label>
 </div>
 
-<div style="display: flex; flex-direction: column; gap: var(--spacing-lg)">
+<div style="display: flex; flex-direction: column; gap: var(--spacing-xl)">
 <span data-if="agreed" style="display: none">
 <button type="button" class="pri" data-click="toNxt" style="display: flex; align-items: center; justify-content: center; width: 100%; box-sizing: border-box; padding: var(--spacing-lg) calc(var(--spacing) * 4.5); border-radius: var(--radius-md); font-family: var(--font-body); font-size: var(--text-md); line-height: var(--text-md--line-height); font-weight: var(--font-weight-semibold); text-decoration: none; cursor: pointer; border: 1px solid transparent; background: var(--bg-brand-solid); color: var(--text-primary_on-brand); box-shadow: var(--shadow-xs-skeuomorphic)">Continue to NxtWave Login</button>
 </span>
@@ -128,6 +129,7 @@ a{color:var(--text-brand-secondary)}a:hover{color:var(--text-brand-secondary_hov
 <button type="button" disabled style="display: flex; align-items: center; justify-content: center; width: 100%; box-sizing: border-box; padding: var(--spacing-lg) calc(var(--spacing) * 4.5); border-radius: var(--radius-md); font-family: var(--font-body); font-size: var(--text-md); line-height: var(--text-md--line-height); font-weight: var(--font-weight-semibold); text-decoration: none; cursor: not-allowed; opacity: 0.5; border: 1px solid transparent; background: var(--bg-brand-solid); color: var(--text-primary_on-brand); box-shadow: var(--shadow-xs-skeuomorphic)">Continue to NxtWave Login</button>
 </span>
 <div class="ask" style="display: flex; align-items: center; justify-content: center; gap: 4px; font-size: 14px; line-height: 20px; font-weight: 400; color: var(--tf-blue-gray-700)">Want to use a different email?<button type="button" class="lnk" data-click="restart" style="display: inline; padding: 0; border: 0; background: none; font: inherit; color: var(--text-brand-secondary); text-decoration: underline; cursor: pointer; display: inline-block; box-sizing: border-box; padding: 2px 4px; border-radius: 6px; font-size: 14px; line-height: 20px; font-weight: 500; color: var(--tf-blue-600); text-decoration: underline; text-underline-offset: 2px; cursor: pointer">Log Out</button></div>
+</div>
 </div>
 </section>
 
