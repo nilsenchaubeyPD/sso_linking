@@ -147,13 +147,13 @@
 }
 
 /* Buttons: Primary and Neutral, size Large */
-.scr main .pri, .scr main .sec, .scr main button[disabled] { min-height: 44px; padding: 12px 24px !important; font-size: 14px !important; line-height: 20px !important; font-weight: 500 !important; border-radius: 8px !important; }
-.scr main .pri, .scr main button[aria-busy] { border: 0 !important; box-shadow: inset 0 -1px 0 rgba(0,0,0,.2), 0 1px 0 rgba(0,0,0,.08) !important; }
-.scr main .sec { padding: 11px 23px !important; }
-.scr main .sec, .ctl .fab { box-shadow: 0 1px 2px rgba(0,0,0,.08) !important; }
-.scr main .pri:active { background: var(--tf-blue-800) !important; }
+.scr :is(main, .foot) .pri, .scr :is(main, .foot) .sec, .scr :is(main, .foot) button[disabled] { min-height: 44px; padding: 12px 24px !important; font-size: 14px !important; line-height: 20px !important; font-weight: 500 !important; border-radius: 8px !important; }
+.scr :is(main, .foot) .pri, .scr :is(main, .foot) button[aria-busy] { border: 0 !important; box-shadow: inset 0 -1px 0 rgba(0,0,0,.2), 0 1px 0 rgba(0,0,0,.08) !important; }
+.scr :is(main, .foot) .sec { padding: 11px 23px !important; }
+.scr :is(main, .foot) .sec, .ctl .fab { box-shadow: 0 1px 2px rgba(0,0,0,.08) !important; }
+.scr :is(main, .foot) .pri:active { background: var(--tf-blue-800) !important; }
 .scr .sec:hover { background: var(--tf-blue-gray-100) !important; }
-.scr main button[disabled]:not([aria-busy]) { opacity: 1 !important; border: 0 !important; box-shadow: none !important; background: var(--tf-blue-gray-300) !important; color: var(--tf-blue-gray-400) !important; }
+.scr :is(main, .foot) button[disabled]:not([aria-busy]) { opacity: 1 !important; border: 0 !important; box-shadow: none !important; background: var(--tf-blue-gray-300) !important; color: var(--tf-blue-gray-400) !important; }
 .scr .pri:focus-visible, .scr .sec:focus-visible, .scr .box:focus-visible { box-shadow: 0 0 0 1px var(--tf-blue-gray-50), 0 0 0 3px var(--tf-blue-500) !important; }
 /* Steps: Circles */
 /* Card: Outline, elevation sm */
@@ -179,9 +179,9 @@
 .scr [data-email] { font-size: 14px !important; line-height: 20px !important; font-weight: 400 !important; }
 .scr div:has(> [data-email]) + p { margin-top: 4px !important; color: var(--tf-blue-gray-700) !important; }
 /* Checkbox label */
-.scr main label { gap: 8px !important; }
-.scr main label > span:last-child span { font-size: 14px !important; line-height: 20px !important; color: var(--tf-blue-gray-700) !important; }
-.scr main label > span:first-child { padding-top: 2px !important; }
+.scr :is(main, .foot) label { gap: 8px !important; }
+.scr :is(main, .foot) label > span:last-child span { font-size: 14px !important; line-height: 20px !important; color: var(--tf-blue-gray-700) !important; }
+.scr :is(main, .foot) label > span:first-child { padding-top: 2px !important; }
 .scr .box ~ svg, .scr .box ~ * svg { top: 4px !important; }
 .scr [role="note"] strong { color: var(--tf-amber-800) !important; }
 /* Tooltip (WaveKit spec, arrow top center) on Log Out in the top bar */

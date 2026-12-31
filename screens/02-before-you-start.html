@@ -14,25 +14,29 @@ a{color:var(--text-brand-secondary)}a:hover{color:var(--text-brand-secondary_hov
 .pri:focus-visible,.sec:focus-visible,.box:focus-visible{outline:none;box-shadow:0 0 0 2px var(--bg-primary),0 0 0 4px var(--focus-ring) !important}
 
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.mob{display:none}
+@media (min-width: 1024px){.mb{display:none !important}}
 @media (min-width: 1024px) and (max-width: 1279px){.scr>main{flex-wrap:nowrap !important;gap:var(--spacing-4xl) !important;padding:var(--spacing-5xl) !important}.scr>main>section{flex:1 1 0 !important;min-width:0 !important}.scr>main>section:first-of-type{flex-grow:1.6 !important}.scr>main ul>li>span:last-child{font-size:var(--text-md) !important;line-height:var(--text-md--line-height) !important}.scr>main ul>li>span:first-child{max-height:var(--text-md--line-height)}}
-@media (max-width: 1023px){
-.scr{padding:0 0 var(--spacing-3xl) !important;min-height:100dvh !important}
-.scr>div:has(>.logos){padding:var(--spacing-3xl) var(--spacing-xl) !important}
-.scr .logos{gap:var(--spacing-lg) !important}.scr .logos>img:first-child{height:var(--spacing-3xl) !important}.scr .logos>img:last-child{height:var(--spacing-4xl) !important}
-.scr>main{max-width:none !important;padding:var(--spacing-3xl) max(var(--spacing-xl), calc(50% - var(--width-xs) * 0.75)) !important;border-radius:0 !important;flex-direction:column !important;flex-wrap:nowrap !important;align-items:stretch !important;gap:var(--spacing-3xl) !important}
-.scr>main>section{flex:none !important;width:100% !important;max-width:none !important}
-.scr>main>section:first-of-type{gap:var(--spacing-xl) !important}.scr>main>section:first-of-type>div:has(>h1){gap:var(--spacing-xs) !important}
-.scr h1{font-size:var(--text-xl) !important;line-height:var(--text-xl--line-height) !important}.scr>main>section[aria-label] h2:not([role=group] h2){font-size:var(--text-lg) !important;line-height:var(--text-lg--line-height) !important}
-.scr>main>section:first-of-type p,.scr>main>section:first-of-type li,.scr>main>section:first-of-type li span{font-size:var(--text-sm) !important;line-height:var(--text-sm--line-height) !important}
-.scr>main>section:first-of-type ul{gap:var(--spacing-md) !important}.scr>main>section:first-of-type li{gap:var(--spacing-md) !important}.scr>main>section:first-of-type li>span:first-child{height:var(--text-sm--line-height) !important}.scr>main>section:first-of-type li>span:first-child:has(>svg){padding:0 !important}.scr>main>section:first-of-type li>span:first-child>svg{width:var(--spacing-2xl) !important;height:var(--spacing-2xl) !important}
-.scr>main>section[aria-label]{padding:var(--spacing-xl) !important;gap:var(--spacing-xl) !important}
-.scr>main>section[aria-label] [style*="var(--spacing-3xl) * -1"]{margin-left:calc(var(--spacing-xl) * -1) !important;margin-right:calc(var(--spacing-xl) * -1) !important}
-.scr main .pri,.scr main .sec,.scr main button[disabled]{padding-left:var(--spacing-lg) !important;padding-right:var(--spacing-lg) !important}
-.scr main label{padding:var(--spacing-lg) 0;margin:calc(var(--spacing-lg) * -1) 0}
-.scr .lnk,.scr .back{position:relative}.scr .lnk::after,.scr .back::after{content:"";position:absolute;inset:calc(var(--spacing-lg) * -1) calc(var(--spacing-md) * -1)}
-.scr .topin-logout::after{inset:calc(var(--spacing-lg) * -1) !important}
-.scr .topin-ask{padding:0 var(--spacing-xl)}
-.scr:has(+ .mob){display:none !important}.mob{display:flex;min-height:100dvh}
+@media (max-width: 1023px){.scr:not(.mb){display:none !important}
+.mb{padding:0 !important;min-height:100dvh !important;background:var(--bg-tertiary) !important}
+.mb>div:has(>.logos){padding:var(--spacing-5xl) var(--spacing-xl) 0 !important}
+.mb .logos{gap:var(--spacing-lg) !important}.mb .logos>img:first-child{height:var(--spacing-3xl) !important}.mb .logos>img:last-child{height:var(--spacing-4xl) !important}
+.mb>main{max-width:none !important;padding:var(--spacing-3xl) max(var(--spacing-xl), calc(50% - var(--width-xs) * 0.75)) !important;border-radius:0 !important;flex-direction:column !important;flex-wrap:nowrap !important;align-items:stretch !important;gap:var(--spacing-3xl) !important}
+.mb>main>section{flex:none !important;width:100% !important;max-width:none !important}
+.mb>main>section:first-of-type{gap:var(--spacing-xl) !important}.mb>main>section:first-of-type>div:has(>h1){gap:var(--spacing-xs) !important}
+.mb h1{font-size:var(--text-xl) !important;line-height:var(--text-xl--line-height) !important}.mb>main>section[aria-label] h2:not([role=group] h2){font-size:var(--text-lg) !important;line-height:var(--text-lg--line-height) !important}
+.mb>main>section:first-of-type p,.mb>main>section:first-of-type li,.mb>main>section:first-of-type li span{font-size:var(--text-sm) !important;line-height:var(--text-sm--line-height) !important}
+.mb>main>section:first-of-type ul{gap:var(--spacing-md) !important}.mb>main>section:first-of-type li{gap:var(--spacing-md) !important}.mb>main>section:first-of-type li>span:first-child{height:var(--text-sm--line-height) !important}.mb>main>section:first-of-type li>span:first-child:has(>svg){padding:0 !important}.mb>main>section:first-of-type li>span:first-child>svg{width:var(--spacing-2xl) !important;height:var(--spacing-2xl) !important}
+.mb>main>section[aria-label]{padding:var(--spacing-xl) !important;gap:var(--spacing-xl) !important}
+.mb>main>section[aria-label] [style*="var(--spacing-3xl) * -1"]{margin-left:calc(var(--spacing-xl) * -1) !important;margin-right:calc(var(--spacing-xl) * -1) !important}
+.mb.scr .foot .pri,.mb.scr .foot .sec,.mb.scr .foot button[disabled],.mob .foot .pri{min-height:calc(var(--spacing) * 9) !important;height:calc(var(--spacing) * 9) !important;padding:0 var(--spacing-xl) !important;margin:0 !important}
+.mb .foot label{padding:var(--spacing-md) 0;margin:calc(var(--spacing-md) * -1) 0}
+.mb .lnk,.mb .back{position:relative}.mb .lnk::after,.mb .back::after{content:"";position:absolute;inset:calc(var(--spacing-lg) * -1) calc(var(--spacing-md) * -1)}
+.mb .topin-logout::after{inset:calc(var(--spacing-lg) * -1) !important}
+.mb .topin-ask{margin:0 !important;padding:0 var(--spacing-xl) var(--spacing-3xl)}
+.mb>.foot{position:sticky;bottom:0;z-index:5;width:100%;margin-top:auto;font-family:var(--font-body)}
+.mb .bar{box-sizing:border-box;padding:var(--spacing-lg) max(var(--spacing-xl), calc(50% - var(--width-xs) * 0.75));background:var(--bg-primary);border-top:1px solid var(--border-secondary);display:flex;flex-direction:column;gap:var(--spacing-lg)}
+.mb .bar>div{gap:var(--spacing-lg) !important;margin:0 !important}.mb .bar>div>div{gap:var(--spacing-lg) !important}.mb .bar .ask{gap:var(--spacing-xs) !important}
+.mob{display:flex;min-height:100dvh}
 .pscr{padding:0 16px !important;box-sizing:border-box}.pscr>div{max-width:384px !important}
 .mail{padding:0 !important;gap:0 !important;background:var(--bg-primary) !important}
 .mail>dl,.mail article{max-width:var(--width-lg) !important;border:0 !important;border-radius:0 !important;padding:var(--spacing-xl) !important}
@@ -102,10 +106,10 @@ a{color:var(--text-brand-secondary)}a:hover{color:var(--text-brand-secondary_hov
 
 <div style="display: flex; flex-direction: column; gap: var(--spacing-xl)">
 <span data-if="agreed" style="display: none">
-<a class="pri" href="03-nxtwave-login.html" style="display: flex; align-items: center; justify-content: center; width: 100%; box-sizing: border-box; padding: var(--spacing-lg) calc(var(--spacing) * 4.5); border-radius: var(--radius-md); font-family: var(--font-body); font-size: var(--text-md); line-height: var(--text-md--line-height); font-weight: var(--font-weight-semibold); text-decoration: none; cursor: pointer; border: 1px solid transparent; background: var(--bg-brand-solid); color: var(--text-primary_on-brand); box-shadow: var(--shadow-xs-skeuomorphic)">Continue to NxtWave Login</a>
+<a class="pri" href="03-nxtwave-login.html" style="display: flex; align-items: center; justify-content: center; width: 100%; box-sizing: border-box; padding: var(--spacing-lg) calc(var(--spacing) * 4.5); border-radius: var(--radius-md); font-family: var(--font-body); font-size: var(--text-md); line-height: var(--text-md--line-height); font-weight: var(--font-weight-semibold); text-decoration: none; cursor: pointer; border: 1px solid transparent; background: var(--bg-brand-solid); color: var(--text-primary_on-brand); box-shadow: var(--shadow-xs-skeuomorphic)">Link to NxtWave Account</a>
 </span>
 <span data-if="notAgreed" style="display: none">
-<button type="button" disabled style="display: flex; align-items: center; justify-content: center; width: 100%; box-sizing: border-box; padding: var(--spacing-lg) calc(var(--spacing) * 4.5); border-radius: var(--radius-md); font-family: var(--font-body); font-size: var(--text-md); line-height: var(--text-md--line-height); font-weight: var(--font-weight-semibold); text-decoration: none; cursor: not-allowed; opacity: 0.5; border: 1px solid transparent; background: var(--bg-brand-solid); color: var(--text-primary_on-brand); box-shadow: var(--shadow-xs-skeuomorphic)">Continue to NxtWave Login</button>
+<button type="button" disabled style="display: flex; align-items: center; justify-content: center; width: 100%; box-sizing: border-box; padding: var(--spacing-lg) calc(var(--spacing) * 4.5); border-radius: var(--radius-md); font-family: var(--font-body); font-size: var(--text-md); line-height: var(--text-md--line-height); font-weight: var(--font-weight-semibold); text-decoration: none; cursor: not-allowed; opacity: 0.5; border: 1px solid transparent; background: var(--bg-brand-solid); color: var(--text-primary_on-brand); box-shadow: var(--shadow-xs-skeuomorphic)">Link to NxtWave Account</button>
 </span>
 <div class="ask" style="display: flex; align-items: center; justify-content: center; gap: 4px; font-size: 14px; line-height: 20px; font-weight: 400; color: var(--tf-blue-gray-700)">Want to use a different email?<a class="lnk" href="01-topin-login.html" style="display: inline-block; box-sizing: border-box; padding: 2px 4px; border-radius: 6px; font-size: 14px; line-height: 20px; font-weight: 500; color: var(--tf-blue-600); text-decoration: underline; text-underline-offset: 2px; cursor: pointer">Log Out</a></div>
 </div>
@@ -113,6 +117,77 @@ a{color:var(--text-brand-secondary)}a:hover{color:var(--text-brand-secondary_hov
 </section>
 
 </main>
+</div>
+<div class="scr mb" data-product="topin-tech" data-theme="light" style="position: relative; min-height: 100vh; box-sizing: border-box; padding: 0 var(--spacing-xl) var(--spacing-3xl); background: var(--bg-primary); font-family: var(--font-body); display: flex; flex-direction: column; align-items: center; justify-content: flex-start">
+
+<div style="flex: none; width: 100%; box-sizing: border-box; padding: var(--spacing-8xl) 0 var(--spacing-5xl); display: flex; justify-content: center">
+<div class="logos" style="display: flex; align-items: center; gap: var(--spacing-xl)"><img src="../assets/topin-logo.svg" alt="Topin" style="flex: none; display: block; height: var(--spacing-4xl); width: auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; display: block; width: var(--spacing-3xl); height: var(--spacing-3xl); color: var(--fg-quaternary)"><path d="M20 17H4m0 0 4-4m-4 4 4 4M4 7h16m0 0-4-4m4 4-4 4"></path></svg><img src="../assets/nxtwave-logo.png" alt="NxtWave" style="flex: none; display: block; height: var(--spacing-5xl); width: auto"></div>
+</div>
+
+<main style="width: 100%; max-width: var(--width-panel); box-sizing: border-box; padding: var(--spacing-5xl); background: var(--bg-tertiary); border-radius: var(--radius-2xl); display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--spacing-6xl)">
+
+<section style="flex: 1 1 var(--width-sm); min-width: 0; display: flex; flex-direction: column; gap: var(--spacing-4xl)">
+<div style="display: flex; flex-direction: column; gap: var(--spacing-md)">
+<p class="step" style="margin: 0; font-size: var(--text-md); line-height: var(--text-md--line-height); font-weight: var(--font-weight-medium); color: var(--text-brand-secondary)">Step 2 of 3</p>
+<h1 style="margin: 0; font-family: var(--font-display); font-size: var(--text-display-md); line-height: var(--text-display-md--line-height); font-weight: var(--font-weight-semibold); letter-spacing: -0.02em; color: var(--text-primary)">Link your NxtWave learning account</h1>
+<p style="margin: 0; font-size: var(--text-lg); line-height: var(--text-lg--line-height); font-weight: var(--font-weight-normal); color: var(--text-tertiary)">Your assessment results, reports and progress will sync to your NxtWave profile.</p>
+</div>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--spacing-xl)">
+<li style="display: flex; align-items: flex-start; gap: var(--spacing-lg)">
+<span aria-hidden="true" style="flex: none; height: var(--text-lg--line-height); display: flex; align-items: center"><span style="width: var(--spacing-sm); height: var(--spacing-sm); border-radius: var(--radius-full); background: var(--fg-tertiary)"></span></span>
+<span style="flex: 1; min-width: 0; font-size: var(--text-lg); line-height: var(--text-lg--line-height); font-weight: var(--font-weight-medium); color: var(--text-secondary)">Link only your own NxtWave account, as linking is permanent.</span>
+</li>
+<li style="display: flex; align-items: flex-start; gap: var(--spacing-lg)">
+<span aria-hidden="true" style="flex: none; height: var(--text-lg--line-height); display: flex; align-items: center"><span style="width: var(--spacing-sm); height: var(--spacing-sm); border-radius: var(--radius-full); background: var(--fg-tertiary)"></span></span>
+<span style="flex: 1; min-width: 0; font-size: var(--text-lg); line-height: var(--text-lg--line-height); font-weight: var(--font-weight-medium); color: var(--text-secondary)">Linking is a one-time activity, so please proceed carefully.</span>
+</li>
+<li style="display: flex; align-items: flex-start; gap: var(--spacing-lg)">
+<span aria-hidden="true" style="flex: none; height: var(--text-lg--line-height); display: flex; align-items: center"><span style="width: var(--spacing-sm); height: var(--spacing-sm); border-radius: var(--radius-full); background: var(--fg-tertiary)"></span></span>
+<span style="flex: 1; min-width: 0; font-size: var(--text-lg); line-height: var(--text-lg--line-height); font-weight: var(--font-weight-medium); color: var(--text-secondary)">Use incognito mode to avoid unintended account linking.</span>
+</li>
+</ul>
+</section>
+
+<section aria-label="Connect NxtWave" style="flex: 1 1 var(--width-xs); max-width: var(--width-md); min-width: 0; box-sizing: border-box; padding: var(--spacing-3xl); background: var(--bg-primary); border: 1px solid var(--border-secondary); border-radius: var(--radius-xl); box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: var(--spacing-3xl)">
+<h2 style="margin: 0; font-size: var(--text-xl); line-height: var(--text-xl--line-height); font-weight: var(--font-weight-semibold); color: var(--text-primary)">Your Topin Login</h2>
+<div style="display: flex; flex-direction: column; gap: var(--spacing-sm)">
+<div style="font-size: var(--text-sm); line-height: var(--text-sm--line-height); font-weight: var(--font-weight-medium); color: var(--text-secondary)">Topin Email</div>
+<div style="display: flex; align-items: center; gap: var(--spacing-md); padding: calc(var(--spacing) * 2.5) calc(var(--spacing) * 3.5); background: var(--bg-tertiary); border-radius: var(--radius-md)">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; width: var(--spacing-2xl); height: var(--spacing-2xl); color: var(--fg-quaternary)"><path d="m2 7 8.165 5.715c.661.463.992.695 1.351.784a2 2 0 0 0 .968 0c.36-.09.69-.32 1.351-.784L22 7M6.8 20h10.4c1.68 0 2.52 0 3.162-.327a3 3 0 0 0 1.311-1.311C22 17.72 22 16.88 22 15.2V8.8c0-1.68 0-2.52-.327-3.162a3 3 0 0 0-1.311-1.311C19.72 4 18.88 4 17.2 4H6.8c-1.68 0-2.52 0-3.162.327a3 3 0 0 0-1.311 1.311C2 6.28 2 7.12 2 8.8v6.4c0 1.68 0 2.52.327 3.162a3 3 0 0 0 1.311 1.311C4.28 20 5.12 20 6.8 20Z"></path></svg>
+<span data-email style="flex: 1; min-width: 0; overflow-wrap: anywhere; font-size: var(--text-md); line-height: var(--text-md--line-height); font-weight: var(--font-weight-medium); color: var(--text-primary)">ananya.reddy@gmail.com</span>
+</div>
+<p style="margin: 0; font-size: var(--text-sm); line-height: var(--text-sm--line-height); font-weight: var(--font-weight-normal); color: var(--text-tertiary)">Use this email to log in to Topin for future assessments.</p>
+</div>
+</section>
+
+</main>
+<div class="foot">
+<div class="bar">
+<div style="display: flex; flex-direction: column; gap: var(--spacing-xl)">
+<div style="display: flex; flex-direction: column; gap: var(--spacing-sm)">
+<label style="display: flex; align-items: flex-start; gap: var(--spacing-lg); cursor: pointer">
+<span style="position: relative; flex: none; display: flex; padding-top: var(--spacing-xxs)">
+<input class="box" type="checkbox" data-checked="agreed" data-change="toggle" data-style="appearance: none; -webkit-appearance: none; display: block; box-sizing: border-box; margin: 0; width: var(--spacing-2xl); height: var(--spacing-2xl); border-radius: var(--radius-sm); border: 1px solid {{boxBorder}}; background: {{boxFill}}; cursor: pointer">
+<span data-if="agreed" style="display: none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; left: calc(var(--spacing) * 0.75); top: calc(var(--spacing) * 1.25); width: calc(var(--spacing) * 3.5); height: calc(var(--spacing) * 3.5); color: var(--fg-white); pointer-events: none"><path d="M20 6 9 17l-5-5"></path></svg></span>
+</span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--spacing-xxs)">
+<span style="font-size: var(--text-md); line-height: var(--text-md--line-height); font-weight: var(--font-weight-medium); color: var(--text-secondary)">I will log in with my own NxtWave account</span>
+</span>
+</label>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: var(--spacing-xl)">
+<span data-if="agreed" style="display: none">
+<a class="pri" href="03-nxtwave-login.html" style="display: flex; align-items: center; justify-content: center; width: 100%; box-sizing: border-box; padding: var(--spacing-lg) calc(var(--spacing) * 4.5); border-radius: var(--radius-md); font-family: var(--font-body); font-size: var(--text-md); line-height: var(--text-md--line-height); font-weight: var(--font-weight-semibold); text-decoration: none; cursor: pointer; border: 1px solid transparent; background: var(--bg-brand-solid); color: var(--text-primary_on-brand); box-shadow: var(--shadow-xs-skeuomorphic)">Link to NxtWave Account</a>
+</span>
+<span data-if="notAgreed" style="display: none">
+<button type="button" disabled style="display: flex; align-items: center; justify-content: center; width: 100%; box-sizing: border-box; padding: var(--spacing-lg) calc(var(--spacing) * 4.5); border-radius: var(--radius-md); font-family: var(--font-body); font-size: var(--text-md); line-height: var(--text-md--line-height); font-weight: var(--font-weight-semibold); text-decoration: none; cursor: not-allowed; opacity: 0.5; border: 1px solid transparent; background: var(--bg-brand-solid); color: var(--text-primary_on-brand); box-shadow: var(--shadow-xs-skeuomorphic)">Link to NxtWave Account</button>
+</span>
+<div class="ask" style="display: flex; align-items: center; justify-content: center; gap: 4px; font-size: 14px; line-height: 20px; font-weight: 400; color: var(--tf-blue-gray-700)">Want to use a different email?<a class="lnk" href="01-topin-login.html" style="display: inline-block; box-sizing: border-box; padding: 2px 4px; border-radius: 6px; font-size: 14px; line-height: 20px; font-weight: 500; color: var(--tf-blue-600); text-decoration: underline; text-underline-offset: 2px; cursor: pointer">Log Out</a></div>
+</div>
+</div>
+</div>
+</div>
 </div>
 <script src="../assets/app.js"></script>
 <script>
