@@ -14,6 +14,7 @@ Click the round icon at the bottom left to switch between student cases:
 |---|---|
 | New Student | Topin login, NxtWave login, confirm, linked, Topin login again, assessment |
 | Already Linked | NxtWave login, confirm, then **Link My Account** shows that the account is already linked, then asks if the linked email is theirs: yes logs them in with that email, no tells them someone else may have linked it |
+| Linking Failed | NxtWave login, confirm, then **Link My Account** fails, for example on a weak internet connection. **Try Again** links the account |
 
 The same menu has **User Flow**, which opens the full flow diagram. Click it again to go back.
 
