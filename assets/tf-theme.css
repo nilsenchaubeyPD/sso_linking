@@ -231,3 +231,8 @@
 .mob [role="note"][data-tone="plain"] { background: none !important; border: 0 !important; border-radius: 0 !important; padding: 0 !important; }
 .mob [role="note"][data-tone="plain"] p { color: var(--tf-blue-gray-700) !important; }
 .mob [role="note"][data-tone="plain"] strong { color: var(--tf-blue-gray-900) !important; }
+/* Log Out from Topin, under the card */
+.scr .topin-logout { position: relative; border-radius: var(--radius-xs); }
+.scr .topin-logout::after { content: ""; position: absolute; inset: calc(var(--spacing-md) * -1) calc(var(--spacing-lg) * -1); }
+.scr .topin-logout:hover, .scr .topin-logout:focus-visible { color: var(--tf-blue-600) !important; text-decoration: underline !important; text-underline-offset: 2px; }
+.scr .topin-logout:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--bg-primary), 0 0 0 4px var(--focus-ring); }
