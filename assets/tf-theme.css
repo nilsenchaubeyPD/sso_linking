@@ -156,14 +156,6 @@
 .scr main button[disabled]:not([aria-busy]) { opacity: 1 !important; border: 0 !important; box-shadow: none !important; background: var(--tf-blue-gray-300) !important; color: var(--tf-blue-gray-400) !important; }
 .scr .pri:focus-visible, .scr .sec:focus-visible, .scr .box:focus-visible { box-shadow: 0 0 0 1px var(--tf-blue-gray-50), 0 0 0 3px var(--tf-blue-500) !important; }
 /* Steps: Circles */
-.scr ol[aria-label="Linking steps"] { font-weight: 500 !important; }
-.scr ol[aria-label="Linking steps"] > li > div > span:first-child { box-shadow: none !important; border: 1px solid var(--tf-blue-700) !important; background: var(--tf-blue-700) !important; }
-.scr ol[aria-label="Linking steps"] > li > div > span:nth-child(2) { border-top-width: 1px !important; }
-.scr ol[aria-label="Linking steps"] > li[aria-current] > div > span:first-child { background: var(--bg-primary) !important; }
-.scr ol[aria-label="Linking steps"] > li[aria-current] > div > span:first-child > span { width: 10px !important; height: 10px !important; background: var(--tf-blue-700) !important; }
-.scr ol[aria-label="Linking steps"] > li[aria-current] ~ li > div > span:first-child { border-color: var(--tf-blue-gray-400) !important; background: var(--bg-primary) !important; }
-.scr ol[aria-label="Linking steps"] > li[aria-current] ~ li > div > span:first-child > * { display: none !important; }
-.scr ol[aria-label="Linking steps"] > li[aria-current] > div > span:nth-child(2) { border-color: var(--tf-blue-gray-400) !important; }
 /* Card: Outline, elevation sm */
 .scr main > section[aria-label] { border-color: var(--tf-blue-gray-300) !important; border-radius: var(--radius-2xl) !important; box-shadow: 0 1px 2px rgba(0,0,0,.08) !important; }
 /* Checkbox */
