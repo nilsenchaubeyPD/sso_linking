@@ -139,6 +139,7 @@
   --utility-neutral-900: var(--tf-blue-gray-900);
   --text-xl--line-height: 28px;
   --text-display-md--line-height: 44px;
+  --width-panel: 1200px; /* linking panel; the design system has no 1200 step (2xl 1024, 3xl 1280) */
   --radius-lg: 8px;
   --radius-3xl: 24px;
   --font-body: "Inter", system-ui, sans-serif;
